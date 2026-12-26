@@ -1,174 +1,202 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>برنامه والتر</title><style>
+<title>برنامه والتر</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#120b2e;--panel:#1e1650;--panel2:#2a1f6b;--pink:#ff4f9a;--violet:#7c4dff;--cyan:#35d6ff;--gold:#ffc93c;--txt:#fff;--mut:#cfc8ff}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--txt);min-height:100dvh;overflow-x:hidden;
-background:radial-gradient(120% 60% at 85% -10%,#4a2a9e 0%,transparent 55%),radial-gradient(100% 50% at 0% 30%,#3b1d7a 0%,transparent 50%),linear-gradient(180deg,#1a1145 0%,var(--bg) 45%,#0d0824 100%)}
-.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.5;pointer-events:none;z-index:0;will-change:transform}
-.orb.a{width:260px;height:260px;background:#7c4dff;top:-90px;left:-70px;animation:drift 14s ease-in-out infinite alternate}
-.orb.b{width:220px;height:220px;background:#ff4f9a;bottom:-60px;right:-80px;opacity:.32;animation:drift 18s ease-in-out infinite alternate-reverse}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,60px) scale(1.15)}}
-.star{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.25;pointer-events:none;z-index:0;animation:tw 3.4s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.75;transform:scale(1.25)}}
-header{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:center;min-height:68px;padding:14px 18px;background:#2a1458;border-bottom:1px solid rgba(255,255,255,.06)}
-.logo{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:27px;font-weight:900;color:#fff;flex:none;
-background:linear-gradient(135deg,#9d6bff,#6a2ff2 55%,#ff4f9a);box-shadow:0 8px 24px rgba(124,77,255,.55),inset 0 1px 0 rgba(255,255,255,.45);animation:logopulse 4s ease-in-out infinite}
-@keyframes logopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05) rotate(-2deg)}}
-header .tt{text-align:center}header h1{margin:0;font-size:22px;line-height:1.25;font-weight:700}
-header .sub{display:none}.logo{display:none}
-#back{display:none;position:absolute;right:18px;width:64px;height:64px;border:0;border-radius:50%;background:#3d3a46;color:#fff;font:inherit;font-size:30px}
-#back:active{transform:scale(.94)}
-main{position:relative;z-index:1;padding:18px 18px 118px;max-width:640px;margin:auto}
-.hero{position:relative;border-radius:34px;overflow:hidden;margin-bottom:34px;border:1px solid rgba(255,255,255,.16);
-box-shadow:0 22px 50px rgba(0,0,0,.5);animation:rise .7s cubic-bezier(.2,.9,.25,1) both}
-.hero .ph{height:305px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.16) translateY(-14px)}}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,35,.02) 25%,rgba(10,6,35,.28) 58%,rgba(10,6,35,.72) 100%)}
-.hero .in{position:absolute;inset:auto 0 0;padding:18px 24px 20px;text-align:right}
-.hero h2{margin:0 0 4px;font-size:34px;line-height:1.35;text-shadow:0 3px 18px rgba(0,0,0,.65)}
-.hero p{margin:0;color:#fff;line-height:1.65;font-size:16.5px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
-.pills{display:grid;justify-items:start;gap:10px;margin-top:12px}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:11px 26px;font-weight:800;font-size:17px}
-.pill.topic{background:#ff4f9a;box-shadow:0 10px 24px rgba(255,79,154,.45);animation:floaty 3.6s ease-in-out infinite}
-.pill.coins{background:#3d360d;color:#ffc93c;min-width:225px}.pill.coins i{font-style:normal;color:#ff9d00;font-size:25px}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.ask{margin:0 0 8px;font-size:30px;line-height:1.45;text-align:right;animation:rise .7s .08s cubic-bezier(.2,.9,.25,1) both}
-.asksub{margin:0 0 26px;color:#cfc8ff;font-size:17px;line-height:1.75;text-align:right;animation:rise .7s .14s cubic-bezier(.2,.9,.25,1) both}
+:root{--bg:#07051d;--panel:rgba(31,22,78,.82);--pink:#ff4f9a;--violet:#7c4dff;--cyan:#35d6ff;--gold:#ffc93c;--txt:#fff;--mut:#cfc8ff;--line:rgba(140,170,255,.35)}
+html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--txt);min-height:100dvh;overflow-x:hidden;
+background:radial-gradient(90% 45% at 90% -5%,rgba(124,77,255,.55),transparent 60%),radial-gradient(80% 40% at 0 35%,rgba(255,79,154,.28),transparent 55%),linear-gradient(180deg,#0d0830,#07051d 55%,#050318)}
+.orb{position:fixed;border-radius:50%;filter:blur(55px);opacity:.45;pointer-events:none;z-index:0;animation:drift 16s ease-in-out infinite alternate}
+.orb.a{width:250px;height:250px;background:#7c4dff;top:-100px;left:-80px}.orb.b{width:210px;height:210px;background:#ff4f9a;bottom:-70px;right:-90px;opacity:.3;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(45px,55px) scale(1.15)}}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.25;pointer-events:none;z-index:0;animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.8;transform:scale(1.5)}}
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(10,6,38,.78);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{width:56px;height:56px;flex:none;filter:drop-shadow(0 0 14px rgba(53,214,255,.65));animation:logopulse 4s ease-in-out infinite}
+@keyframes logopulse{50%{transform:scale(1.06) rotate(-2deg)}}
+header .tt{flex:1}header h1{margin:0;font-size:24px;line-height:1.3}header .sub{margin:2px 0 0;color:var(--mut);font-size:13px}
+#back{display:none;width:52px;height:52px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:28px}
+#back:active{transform:scale(.92)}
+main{position:relative;z-index:1;padding:16px 16px 124px;max-width:640px;margin:auto}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
-.card{position:relative;display:block;width:100%;text-align:right;border:1px solid rgba(255,255,255,.14);border-radius:34px;overflow:hidden;
-background:#241457;color:#fff;margin:0 0 24px;padding:0;font:inherit;cursor:pointer;
-box-shadow:0 16px 38px rgba(0,0,0,.45);animation:rise .65s cubic-bezier(.2,.9,.25,1) both;transition:transform .18s ease,box-shadow .18s ease}
-.card:active{transform:scale(.972);box-shadow:0 8px 22px rgba(0,0,0,.5)}
-.card .ph{height:215px;overflow:hidden;position:relative}
-.card img{width:100%;height:100%;object-fit:cover;display:block;opacity:1;animation:cardpan 16s ease-in-out infinite alternate;will-change:transform}
-.card img.ld{opacity:1}
-@keyframes cardpan{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.13) translateX(-10px)}}
-.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(13,8,40,.28) 100%)}
-.card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(130%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,72%{transform:translateX(130%)}92%,100%{transform:translateX(-130%)}}
-.badge{position:absolute;top:18px;right:18px;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:#7c3aed;box-shadow:0 12px 26px rgba(106,47,242,.5);animation:floaty 4.2s ease-in-out infinite}
-.tag{position:absolute;bottom:14px;right:18px;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700;background:rgba(0,0,0,.72);color:#fff}
-.card .in{position:relative;display:block;padding:20px 24px 22px;background:#241457;min-height:104px}
-.card b{display:block;font-size:27px;line-height:1.4;margin:0 0 4px 78px}
-.card .ds{display:block;color:#cfc8ff;font-size:16px;line-height:1.65;margin-left:78px}
-.start{position:absolute;left:24px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#7c3aed;color:#fff;font-size:0;box-shadow:0 12px 26px rgba(106,47,242,.5)}
-.start i{font-style:normal;font-size:34px;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
-.subbar{display:inline-block;margin-top:11px;background:rgba(0,0,0,.72);border-radius:10px;padding:7px 13px;font-size:14px}
-.subbar em{font-style:normal;color:var(--gold)}
-.wave{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:12px;direction:ltr}
-.wave i{flex:1;border-radius:99px;background:linear-gradient(180deg,var(--cyan),var(--violet),var(--pink));animation:wave 1.15s ease-in-out infinite;transform-origin:bottom}
-@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-.bubbles{margin-top:11px;display:grid;gap:7px;justify-items:start}
-.bubbles span{background:rgba(255,255,255,.94);color:#241a5e;border-radius:16px 16px 16px 4px;padding:8px 14px;font-size:13.5px;font-weight:bold}
-.bubbles span.en{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border-radius:16px 16px 4px 16px;direction:ltr;animation:floaty 3.8s ease-in-out infinite}
-.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:13px;overflow:hidden}
-.progress i{display:block;height:100%;width:60%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#ff7a3c,var(--pink));animation:prog 3.2s ease-in-out infinite alternate}
-@keyframes prog{from{width:34%}to{width:78%}}
-nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));inset-inline:14px;z-index:9;max-width:612px;margin:auto;
-display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:9px;border-radius:26px;
-background:rgba(22,15,58,.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 42px rgba(0,0,0,.55)}
-nav button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:13px;font-weight:bold;border-radius:19px;padding:9px 2px;display:grid;justify-items:center;gap:3px;transition:transform .15s ease}
-nav button .ic{font-size:22px;line-height:1}
-nav button.on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 20px rgba(255,79,154,.42)}
-nav button:active{transform:scale(.92)}
-section{display:none}
-section.on{display:block;animation:rise .5s cubic-bezier(.2,.9,.25,1) both}
-.panel{background:linear-gradient(180deg,rgba(42,31,107,.92),rgba(30,22,80,.94));border:1px solid rgba(255,255,255,.13);
-border-radius:26px;padding:20px;box-shadow:0 18px 42px rgba(0,0,0,.45)}
-.panel h2{margin:0 0 8px;font-size:25px}
-.note{color:var(--mut);line-height:2;margin:6px 0}
-textarea,input,select{width:100%;border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;font:inherit;font-size:16px;margin:9px 0;
-background:rgba(255,255,255,.96);color:#16122e;transition:border-color .2s ease,box-shadow .2s ease}
-textarea:focus,input:focus,select:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,154,.25)}
-.btn{position:relative;overflow:hidden;width:100%;border:0;border-radius:19px;padding:18px;color:#fff;font:inherit;font-size:18px;font-weight:900;margin:10px 0;cursor:pointer;
-background:linear-gradient(135deg,#ff6fae,var(--pink) 45%,#b832ff);box-shadow:0 14px 30px rgba(255,79,154,.42);transition:transform .15s ease}
-.btn:active{transform:scale(.965)}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(130%);animation:shine 3.8s ease-in-out infinite}
-.btn2{background:linear-gradient(135deg,#4a3aa8,#342a6e);box-shadow:0 12px 26px rgba(52,42,110,.5)}
+@keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.16) translateY(-12px)}}
+@keyframes floaty{50%{transform:translateY(-5px)}}
+@keyframes shine{0%,70%{transform:translateX(140%)}95%,100%{transform:translateX(-140%)}}
+.hero{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 55px rgba(0,0,0,.55),0 0 34px rgba(124,77,255,.35);animation:rise .7s cubic-bezier(.2,.9,.25,1) both}
+.hero .ph{height:300px;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 18s ease-in-out infinite alternate}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(7,4,32,.35) 62%,rgba(7,4,32,.88))}
+.hero .in{position:absolute;inset:auto 0 0;padding:18px 22px}
+.hero h2{margin:0;font-size:34px;text-shadow:0 3px 18px #000}.hero h2 b{color:#c9a7ff}
+.hero p{margin:5px 0 12px;line-height:1.7;text-shadow:0 2px 10px #000}
+.pills{display:grid;justify-items:start;gap:9px}.pill{border-radius:999px;padding:11px 24px;font-weight:900}
+.pill.coins{background:rgba(61,54,13,.9);color:var(--gold);border:1px solid rgba(255,201,60,.55)}
+.pill.topic{background:linear-gradient(135deg,#ff6fae,var(--pink),#b832ff);box-shadow:0 12px 28px rgba(255,79,154,.5);animation:floaty 3.6s ease-in-out infinite}
+.ask{margin:30px 0 4px;font-size:29px;animation:rise .7s .08s both}.asksub{margin:0 0 18px;color:var(--mut);line-height:1.8;animation:rise .7s .14s both}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel);color:#fff;padding:0;font:inherit;text-align:right;cursor:pointer;box-shadow:0 16px 38px rgba(0,0,0,.45);animation:rise .65s cubic-bezier(.2,.9,.25,1) both;transition:transform .18s}
+.card:active{transform:scale(.96)}.card.wide{grid-column:1/-1}
+.card .ph{display:block;height:150px;overflow:hidden;position:relative}.card.wide .ph{height:190px}
+.card img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 16s ease-in-out infinite alternate}
+.card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.25) 50%,transparent 65%);transform:translateX(140%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+.badge{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(124,58,237,.92);box-shadow:0 10px 22px rgba(106,47,242,.55);animation:floaty 4s ease-in-out infinite}
+.card .in{display:block;padding:13px 15px 16px;position:relative}.card b{display:block;font-size:19px;margin-bottom:3px}
+.card .ds{display:block;color:var(--mut);font-size:13px;line-height:1.7;margin-left:38px}
+.start{position:absolute;left:13px;bottom:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--cyan));font-size:22px}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:12px;z-index:9;max-width:616px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border-radius:26px;background:rgba(18,12,52,.9);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 18px 42px rgba(0,0,0,.55)}
+nav button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:bold;border-radius:19px;padding:8px 1px;display:grid;justify-items:center;gap:2px;transition:transform .15s}
+nav button .ic{font-size:21px}nav button.on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 20px rgba(255,79,154,.45)}
+nav button:active{transform:scale(.9)}nav .mid .ic{width:46px;height:46px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff8fc0,var(--pink) 55%,#7c4dff);color:#fff;box-shadow:0 0 24px rgba(255,79,154,.75);animation:logopulse 3.4s ease-in-out infinite}
+section{display:none}section.on{display:block;animation:rise .5s cubic-bezier(.2,.9,.25,1) both}
+.panel{background:linear-gradient(180deg,rgba(42,31,107,.88),rgba(20,14,62,.92));border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 18px 45px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+.panel h2{margin:0 0 6px;font-size:26px}.note{color:var(--mut);line-height:2;margin:7px 0}
+.preview{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);margin:12px 0}
+.preview img{width:100%;height:280px;object-fit:cover;display:block;animation:kenburns 18s ease-in-out infinite alternate}
+.preview .zoom{position:absolute;left:12px;bottom:12px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:20px;backdrop-filter:blur(8px)}
+textarea,input,select{width:100%;border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:15px;font:inherit;font-size:16px;margin:8px 0;background:rgba(255,255,255,.97);color:#16122e}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,79,154,.28)}
+.btn{position:relative;overflow:hidden;width:100%;border:0;border-radius:19px;padding:17px;color:#fff;font:inherit;font-size:18px;font-weight:900;margin:9px 0;cursor:pointer;background:linear-gradient(135deg,#ff6fae,var(--pink) 45%,#b832ff);box-shadow:0 14px 30px rgba(255,79,154,.42);transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(140%);animation:shine 3.8s ease-in-out infinite}
+.btn2{background:linear-gradient(135deg,#4a3aa8,#2c2266);box-shadow:0 12px 26px rgba(52,42,110,.5)}
+.filebtn{display:grid;place-items:center;gap:4px;border:2px dashed rgba(53,214,255,.65);border-radius:20px;padding:20px;margin:10px 0;background:rgba(53,214,255,.08);cursor:pointer;text-align:center;font-weight:900;font-size:17px;transition:transform .15s}
+.filebtn:active{transform:scale(.97)}.filebtn small{color:var(--mut);font-weight:normal}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stylecard{border:2px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.06);color:#fff;padding:0;font:inherit;cursor:pointer;transition:transform .15s;animation:rise .55s both}
+.stylecard:active{transform:scale(.94)}.stylecard img{width:100%;height:104px;object-fit:cover;display:block}
+.stylecard span{display:block;padding:8px 4px;font-weight:bold;font-size:14px}
+.stylecard.sel{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,214,255,.4),0 10px 24px rgba(53,214,255,.3)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.chip{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:12px 17px;font:inherit;font-weight:bold;cursor:pointer;transition:transform .15s ease,background .2s ease}
-.chip:active{transform:scale(.93)}
-.chip.sel{background:linear-gradient(135deg,var(--violet),var(--pink));border-color:transparent;box-shadow:0 8px 20px rgba(255,79,154,.45);animation:pop .3s ease}
-@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
-video,audio{width:100%;margin:9px 0;border-radius:18px;background:#000}
-.cue{text-align:center;font-size:21px;font-weight:bold;min-height:36px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.chip{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:11px 16px;font:inherit;font-weight:bold;cursor:pointer;transition:transform .15s}
+.chip:active{transform:scale(.92)}.chip.sel{background:linear-gradient(135deg,var(--violet),var(--pink));border-color:transparent;box-shadow:0 8px 20px rgba(255,79,154,.45)}
+video,audio,canvas.trimprev{width:100%;margin:9px 0;border-radius:18px;background:#000;display:block}
+canvas.trimprev{max-height:420px;object-fit:contain}
+.cue{text-align:center;font-size:21px;font-weight:bold;min-height:36px;text-shadow:0 2px 12px #000}
+.trim{border:1px solid var(--line);border-radius:22px;padding:15px;margin:12px 0;background:rgba(255,255,255,.05)}
+.trim h3{margin:0 0 4px;font-size:19px}.trim label{display:block;color:var(--mut);font-size:14px;margin-top:9px}
+.trim input[type=range]{padding:0;accent-color:var(--pink);background:transparent;border:0}
+.trim .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{display:flex;gap:16px;align-items:center}
+.pcard img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--cyan);box-shadow:0 0 26px rgba(53,214,255,.55);animation:floaty 4s ease-in-out infinite;background:#2a1f6b}
+.pcard h3{margin:0;font-size:24px}.pcard .un{color:var(--cyan);direction:ltr;text-align:right;font-weight:bold}
+.pcard .bio{color:var(--mut);line-height:1.9;margin-top:5px;white-space:pre-line}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:20px;padding:16px;background:rgba(255,255,255,.06);text-align:center;animation:rise .6s both}
+.stat b{display:block;font-size:24px;color:var(--gold)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.gal img{width:100%;height:82px;object-fit:cover;border-radius:15px;border:1px solid var(--line);cursor:pointer;transition:transform .15s}
+.gal img:active{transform:scale(.94)}
 #light{display:none;position:fixed;inset:0;background:rgba(4,2,16,.97);z-index:30;touch-action:none;overflow:hidden}
-#light.on{display:block;animation:fadein .25s ease both}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-#light img{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform:translate(-50%,-50%);will-change:transform;user-select:none;-webkit-user-drag:none}
-#light .bar{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline:14px;display:flex;gap:9px;justify-content:space-between;z-index:2}
-#light button{border:0;border-radius:999px;padding:13px 19px;font:inherit;font-size:16px;font-weight:bold;background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(10px)}
-#light button:active{transform:scale(.93)}
-@media(max-width:430px){.hero .ph{height:285px}.hero h2{font-size:31px}.hero p{font-size:15.5px}.pill{font-size:16px;padding:10px 20px}.pill.coins{min-width:205px}.ask{font-size:28px}.asksub{font-size:16px}.card .ph{height:198px}.badge{width:58px;height:58px;font-size:27px}.card b{font-size:25px}.card .ds{font-size:15px}.start{width:54px;height:54px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+#light.on{display:block;animation:fadein .25s both}@keyframes fadein{from{opacity:0}}
+#light img{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none}
+#light .bar{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline:14px;display:flex;gap:8px;justify-content:space-between;z-index:2}
+#light button{border:0;border-radius:999px;padding:12px 17px;font:inherit;font-weight:bold;background:rgba(255,255,255,.15);color:#fff;backdrop-filter:blur(10px)}
+@media(max-width:430px){.hero .ph{height:285px}.hero h2{font-size:31px}.card .ph{height:132px}.card.wide .ph{height:175px}.card b{font-size:17px}.styles{grid-template-columns:repeat(3,1fr)}.stylecard img{height:92px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div>
-<header><div class="logo">W</div><div class="tt"><h1 id="title">برنامه والتر</h1><p class="sub">ابزارهای خلاقانه برای شما</p></div>
+<header>
+<svg class="logo" viewBox="0 0 100 100" aria-label="لوگوی والتر"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d6ff"/><stop offset=".55" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs>
+<path d="M50 4 88 26v48L50 96 12 74V26Z" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="38" cy="50" r="17" fill="none" stroke="url(#lg)" stroke-width="5"/>
+<path d="M38 33v10M52 41l-9 5M52 59l-9-5M38 67V57M24 59l9-5M24 41l9 5" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>
+<path d="M60 34l7 32 7-20 6 12" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 42v16M90 36v28" stroke="#35d6ff" stroke-width="4" stroke-linecap="round"/></svg>
+<div class="tt"><h1 id="title">برنامه والتر</h1><p class="sub">ساخت، ویرایش و خلق با هوش مصنوعی</p></div>
 <button id="back" onclick="home()" aria-label="برگرد">›</button></header>
 <main>
 <div id="home">
- <div class="hero"><div class="ph"><img src="assets/banner.svg" alt=""></div><div class="shade"></div><div class="in">
- <h2>سلام! من والترم.</h2>
+ <div class="hero"><div class="ph"><img src="assets/banner.jpg" alt=""></div><div class="shade"></div><div class="in">
+ <h2>سلام! من <b>والترم</b>.</h2>
  <p>عکس، ویدیو، صدا، ترجمه و متن؛ همه‌ش این‌جاست. ثبت‌نام هم لازم نیست.</p>
- <div class="pills"><span class="pill coins"><i>◉</i> ۳۰ سکه داری</span><span class="pill topic" id="heroTopic"></span></div>
+ <div class="pills"><span class="pill coins">◉ ۳۰ سکه داری</span><span class="pill topic" id="heroTopic"></span></div>
  </div></div>
- <h2 class="ask">امروز چی می‌خوای بسازی؟</h2>
+ <h2 class="ask">امروز چی می‌خوای بسازی؟ ✨</h2>
  <p class="asksub">روی هر کارت بزن. عکس روی هر کارت نمونه همون کاره.</p>
- <div id="cards"></div>
+ <div class="grid" id="cards"></div>
 </div>
 
 <section id="photo"><div class="panel"><h2>ساخت و ادیت عکس</h2>
-<p class="note">سبک رو انتخاب کن و ایده رو بنویس. با زدن دکمه، تلگرام باز می‌شه؛ گروه رو انتخاب کن و بفرست. خود والتر عکس رو با مدل خودمون می‌سازه و همون‌جا بهت جواب می‌ده.</p>
-<div class="chips" id="styles"></div>
-<textarea id="photoIdea" rows="3" placeholder="مثلاً مردی درحال فوتبال"></textarea>
-<button class="btn" onclick="sendPhoto()">بفرست برای والتر</button>
-<p class="note" id="editNote" style="display:none">برای ادیت: تو گروه خود عکس رو بفرست و زیرش بنویس والتر ادیت کن و چی عوض بشه؛ مثلاً لباسش رو هودی مشکی کن. خود آدم و صحنه می‌مونه.</p>
+<p class="note">سبک رو انتخاب کن و ایده رو بنویس. درخواست با اسم خودت به گروه می‌ره و خود والتر با مدل خودمون می‌سازه و همون‌جا جواب می‌ده.</p>
+<div class="preview"><img id="photoPrev" src="assets/style-natural.svg" alt=""><button class="zoom" onclick="openLight($('photoPrev').src)">⤢</button></div>
+<div class="styles" id="styles"></div>
+<div id="editBox" style="display:none">
+<label class="filebtn">📷 عکس رو انتخاب کن<small>از گالری گوشی عکس بده تا ادیتش کنیم</small>
+<input type="file" id="editFile" accept="image/*"></label>
+<div class="preview" id="editPrevBox" style="display:none"><img id="editPrev" alt=""><button class="zoom" onclick="openLight($('editPrev').src)">⤢</button></div>
+<p class="note" id="editName"></p>
+</div>
+<textarea id="photoIdea" rows="3" placeholder="ایده‌ت رو بنویس… مثلاً مردی درحال فوتبال"></textarea>
+<button class="btn" onclick="sendPhoto()">عکس رو بساز ✨</button>
 </div></section>
 
-<section id="game"><div class="panel"><h2>بازی عکس روزانه</h2><p class="note" id="topic"></p>
+<section id="game"><div class="panel"><h2>بازی عکس روزانه</h2>
+<div class="preview"><img src="assets/game.jpg" alt=""><button class="zoom" onclick="openLight('assets/game.jpg')">⤢</button></div>
+<p class="note" id="topic"></p>
 <textarea id="gameIdea" rows="3" placeholder="ایده‌ت برای موضوع امروز چیه؟"></textarea>
 <button class="btn" onclick="sendGame()">بفرست برای والتر</button>
-<p class="note">والتر عکس بازی رو تو گروه می‌سازه و بقیه همون‌جا می‌بینن و رای می‌دن.</p></div></section>
+<p class="note">والتر عکس بازی رو تو گروه می‌سازه و بقیه همون‌جا می‌بینن و رای می‌دن. برنده سکه می‌گیره.</p></div></section>
 
 <section id="write"><div class="panel"><h2>متن و شعر</h2>
+<div class="preview"><img src="assets/style-scribble.svg" alt=""><button class="zoom" onclick="openLight('assets/style-scribble.svg')">⤢</button></div>
 <select id="writeKind"><option>شعر</option><option>کپشن</option><option>داستان کوتاه</option><option>پست کانال</option><option>پیام</option><option>خلاصه</option><option>ساده‌کردن متن</option></select>
-<select id="mood"><option>عاشقانه</option><option>غمگین</option><option>شاد</option><option>حماسی</option><option>آروم</option></select>
+<div class="chips" id="moods"></div>
 <textarea id="writeIn" rows="4" placeholder="موضوع یا متن رو بنویس"></textarea>
-<button class="btn" onclick="sendWrite()">بفرست برای والتر</button></div></section>
+<button class="btn" onclick="sendWrite()">بنویس ✨</button></div></section>
 
 <section id="translate"><div class="panel"><h2>ترجمه</h2>
+<div class="preview"><img src="assets/style-ghibli.svg" alt=""><button class="zoom" onclick="openLight('assets/style-ghibli.svg')">⤢</button></div>
 <select id="lang"><option value="فارسی ساده و خودمونی">به فارسی</option><option value="انگلیسی ساده">به انگلیسی</option><option value="عربی ساده">به عربی</option></select>
 <textarea id="trIn" rows="4" placeholder="متن رو بنویس"></textarea>
-<button class="btn" onclick="sendTranslate()">بفرست برای والتر</button></div></section>
+<button class="btn" onclick="sendTranslate()">ترجمه کن</button></div></section>
 
 <section id="describe"><div class="panel"><h2>توضیح عکس</h2>
-<p class="note">تو گروه خود عکس رو بفرست و زیرش بنویس: والتر این عکس چیه و این شخص کیه؟ والتر همون‌جا جواب می‌ده و اگه مطمئن نباشه صادقانه می‌گه.</p>
-<button class="btn" onclick="shareWalter('والتر این عکس چیه و این شخص کیه؟')">باز کردن تلگرام</button></div></section>
+<div class="preview"><img src="assets/style-mappa-fight.svg" alt=""><button class="zoom" onclick="openLight('assets/style-mappa-fight.svg')">⤢</button></div>
+<label class="filebtn">🔎 عکس رو انتخاب کن<small>والتر می‌گه این عکس چیه و این شخص کیه</small>
+<input type="file" id="descFile" accept="image/*"></label>
+<div class="preview" id="descPrevBox" style="display:none"><img id="descPrev" alt=""><button class="zoom" onclick="openLight($('descPrev').src)">⤢</button></div>
+<button class="btn" onclick="sendDescribe()">بفرست برای والتر</button>
+<p class="note">اگه والتر مطمئن نباشه صادقانه می‌گه و حدس نمی‌زنه.</p></div></section>
 
 <section id="subs"><div class="panel"><h2>زیرنویس ویدیو</h2>
-<input type="file" id="vidFile" accept="video/*"><video id="vid" controls playsinline></video>
+<div class="preview"><img src="assets/subs.jpg" alt=""><button class="zoom" onclick="openLight('assets/subs.jpg')">⤢</button></div>
+<label class="filebtn">🎬 ویدیو رو انتخاب کن<small>بعدش می‌تونی برشش بزنی</small>
+<input type="file" id="vidFile" accept="video/*"></label>
+<video id="vid" controls playsinline style="display:none"></video>
+<div id="trimSubs"></div>
 <div class="cue" id="cue"></div>
 <textarea id="subText" rows="4" placeholder="حرف‌های ویدیو رو بنویس"></textarea>
 <button class="btn" onclick="makeSubs()">زیرنویس بساز</button>
 <button class="btn btn2" id="srtDl" style="display:none" onclick="downloadText(srtText,'walter.srt')">دانلود فایل زیرنویس</button></div></section>
 
 <section id="voice"><div class="panel"><h2>تغییر صدا</h2>
-<input type="file" id="audFile" accept="audio/*,video/*">
-<select id="fx"><option value="deep">بم</option><option value="thin">زیر</option><option value="robot">ربات</option><option value="echo">اکو</option><option value="bass">باس</option><option value="phone">تلفنی</option></select>
+<div class="preview"><img src="assets/voice.jpg" alt=""><button class="zoom" onclick="openLight('assets/voice.jpg')">⤢</button></div>
+<label class="filebtn">🎙️ صدا یا ویدیو رو انتخاب کن<small>ویدیو رو هم می‌تونی برش بزنی</small>
+<input type="file" id="audFile" accept="audio/*,video/*"></label>
+<video id="voiceVid" controls playsinline style="display:none"></video>
+<div id="trimVoice"></div>
+<div class="chips" id="fxChips"></div>
 <button class="btn" onclick="playFx()">پخش کن</button>
 <button class="btn btn2" onclick="recordFx()">ضبط و دانلود</button>
 <audio id="audOut" controls style="display:none"></audio><p class="note" id="voiceOut"></p></div></section>
+
+<section id="profile"><div class="panel"><h2>پروفایل</h2>
+<div class="pcard"><img id="pPhoto" alt="">
+<div><h3 id="pName">مهمان والتر</h3><div class="un" id="pUser"></div>
+<div class="bio" id="pBio">برای دیدن پروفایل واقعی تلگرامت، برنامه رو از دکمه ربات والتر باز کن.</div></div></div>
+<div class="stats"><div class="stat"><b>۳۰</b>سکه داری</div><div class="stat"><b id="pWins">۰</b>برد بازی روزانه</div></div>
+<h3>عکس‌های من</h3>
+<div class="gal" id="pGal"></div>
+<button class="btn" onclick="connectProfile()">وصل کن پروفایل تلگرام</button>
+<p class="note">عکس و اسم و یوزرنیم و بیوی واقعی تلگرامت همین‌جا میاد.</p>
+</div></section>
 </main>
 
 <nav id="nav">
+<button data-go="profile"><span class="ic">👤</span>پروفایل</button>
+<button data-go="write"><span class="ic">🪙</span>سکه‌ها</button>
+<button class="mid" data-go="photo"><span class="ic">✨</span>بساز</button>
+<button data-go="game"><span class="ic">▦</span>ابزارها</button>
 <button class="on" data-go="home"><span class="ic">⌂</span>خانه</button>
-<button data-go="photo"><span class="ic">📷</span>عکس</button>
-<button data-go="game"><span class="ic">🎮</span>بازی</button>
-<button data-go="write"><span class="ic">✍️</span>متن و شعر</button>
 </nav>
 
 <div id="light"><div class="bar"><button onclick="closeLight()">بستن</button>
@@ -178,103 +206,195 @@ video,audio{width:100%;margin:9px 0;border-radius:18px;background:#000}
 
 <script>
 const $=id=>document.getElementById(id);
-// ستاره‌های پس‌زمینه
-for(let i=0;i<26;i++){const s=document.createElement('div');s.className='star';
- s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';
- s.style.animationDelay=(Math.random()*3.4)+'s';document.body.appendChild(s)}
+for(let i=0;i<24;i++){const s=document.createElement('div');s.className='star';
+ s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=(Math.random()*3.4)+'s';document.body.appendChild(s)}
 const TOOLS=[
-['photo','ساخت و ادیت عکس','ماپا، جیبلی، خط‌خطی، طبیعی و ادیت','assets/natural.svg','📷','نمونه عکس طبیعی',''],
-['subs','زیرنویس ویدیو','افزودن زیرنویس فارسی به ویدیوها','assets/subs.jpg','🎬','نمونه زیرنویس','<span class="subbar">زندگی زیباست <em>وقتی به آن لبخند می‌زنی</em></span>'],
-['voice','تغییر صدا','صدای خود را متفاوت کنید','assets/voice.jpg','🎙️','نمونه تغییر صدا','<span class="wave">'+Array.from({length:26},(_,i)=>`<i style="height:${26+Math.round(58*Math.abs(Math.sin(i*.85)))}%;animation-delay:${(i%9)*.11}s"></i>`).join('')+'</span>'],
-['translate','ترجمه','ترجمه فوری متن','assets/ghibli.jpg','🌐','نمونه ترجمه','<span class="bubbles"><span>سلام، چطور می‌تونم کمکت کنم؟</span><span class="en">Hello, how can I help you?</span></span>'],
-['write','متن و شعر','شعر واقعی، کپشن، داستان و پیام','assets/scribble.jpg','✍️','نمونه متن و شعر',''],
-['describe','توضیح عکس','این عکس چیه و این شخص کیه؟','assets/mappa.jpg','🔎','نمونه توضیح عکس',''],
-['game','بازی عکس روزانه','موضوع امروز و رای گروه','assets/game.jpg','🎮','نمونه بازی روزانه','<span class="progress"><i></i></span>']];
-$('cards').innerHTML=TOOLS.map((t,i)=>`<button class="card" style="animation-delay:${.16+i*.09}s" onclick="openTool('${t[0]}','${t[1]}')">
-<span class="ph" style="display:block"><img src="${t[3]}" alt="" onload="this.classList.add('ld')">
-<span class="shade"></span><span class="shine"></span><span class="badge">${t[4]}</span>${t[5]?`<span class="tag">${t[5]}</span>`:''}
-</span><span class="in"><b>${t[1]}</b><span class="ds">${t[2]}</span>${t[6]}<span class="start"><i>‹</i></span></span></button>`).join('');
+['photo','ساخت و ادیت عکس','از ایده تا تصویر رویایی','assets/style-natural.svg','📷',1],
+['game','بازی عکس روزانه','هر روز یه ماجرای تازه','assets/game.jpg','🎮',0],
+['subs','زیرنویس ویدیو','خودکار و دقیق فارسی','assets/subs.jpg','🎬',0],
+['voice','تغییر صدا','بم، زیر، ربات، اکو و…','assets/voice.jpg','🎙️',0],
+['translate','ترجمه','متن به همه زبان‌ها','assets/style-ghibli.svg','🌐',0],
+['write','متن و شعر','شعر واقعی با وزن و قافیه','assets/style-scribble.svg','✍️',0],
+['describe','توضیح عکس','این عکس چیه، این شخص کیه؟','assets/style-mappa-calm.svg','🔎',1]];
+$('cards').innerHTML=TOOLS.map((t,i)=>`<button class="card${t[5]?' wide':''}" style="animation-delay:${.14+i*.08}s" onclick="openTool('${t[0]}','${t[1]}')">
+<span class="ph"><img src="${t[3]}" alt=""><span class="shine"></span><span class="badge">${t[4]}</span></span>
+<span class="in"><b>${t[1]}</b><span class="ds">${t[2]}</span><span class="start">‹</span></span></button>`).join('');
 function setNav(id){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id))}
 function openTool(id,t){$('home').style.display='none';document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
- const el=$(id);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
- $('title').textContent=t;$('back').style.display='block';setNav(id);scrollTo({top:0,behavior:'smooth'})}
+ const el=$(id);void el.offsetWidth;el.classList.add('on');$('title').textContent=t;$('back').style.display='block';setNav(id);scrollTo({top:0,behavior:'smooth'})}
 function home(){document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$('home').style.display='block';
  $('title').textContent='برنامه والتر';$('back').style.display='none';setNav('home');scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
- if(b.dataset.go=='home')return home();
- const t=TOOLS.find(x=>x[0]==b.dataset.go);openTool(b.dataset.go,t?t[1]:'برنامه والتر')});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(b.dataset.go=='home')return home();
+ const t=TOOLS.find(x=>x[0]==b.dataset.go);openTool(b.dataset.go,b.dataset.go=='profile'?'پروفایل':t?t[1]:'برنامه والتر')});
 function download(src,name){const a=document.createElement('a');a.href=src;a.download=name;a.click()}
 function downloadText(txt,name){download(URL.createObjectURL(new Blob([txt],{type:'text/plain'})),name)}
-// پل تلگرام: درخواست با اسم خود کاربر به گروه می‌رود، صف والتر آن را به مغز اصلی می‌رساند
-// و جواب با مدل خودمان به صورت ریپلای همان کاربر در گروه برمی‌گردد. هیچ مدل بیرونی نیست.
-function shareWalter(text){
- const url='https://t.me/share/url?url='+encodeURIComponent('https://mostafa-rigi.github.io/barname-walter/')+'&text='+encodeURIComponent(text);
- location.href=url;
-}
-const STYLES={natural:'طبیعی',mappaFight:'ماپا جنگی',mappaCalm:'ماپا آروم',ghibli:'جیبلی',scribble:'خط‌خطی دفتر',edit:'ادیت عکس'};
+// پل مدل خودمان: درخواست با اسم خود کاربر به گروه می‌رود و جواب با مدل خودمان برمی‌گردد
+function shareWalter(text){location.href='https://t.me/share/url?url='+encodeURIComponent('https://mostafa-rigi.github.io/barname-walter/')+'&text='+encodeURIComponent(text)}
+async function shareFile(file,text){
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],text});return true}catch(e){if(e.name=='AbortError')return true}}
+ download(URL.createObjectURL(file),file.name);shareWalter(text);return false}
+const STYLES=[['natural','طبیعی','assets/style-natural.svg'],['mappaFight','ماپا جنگی','assets/style-mappa-fight.svg'],
+['mappaCalm','ماپا آروم','assets/style-mappa-calm.svg'],['ghibli','جیبلی','assets/style-ghibli.svg'],
+['scribble','خط‌خطی','assets/style-scribble.svg'],['edit','ادیت','assets/style-edit.svg']];
 let style='natural';
-$('styles').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="chip${k==style?' sel':''}" data-s="${k}" onclick="pickStyle('${k}')">${v}</button>`).join('');
-function pickStyle(k){style=k;document.querySelectorAll('#styles .chip').forEach(c=>c.classList.toggle('sel',c.dataset.s==k));$('editNote').style.display=k=='edit'?'block':'none'}
-function sendPhoto(){
- const idea=$('photoIdea').value.trim();if(!idea)return alert('اول ایده رو بنویس');
- $('photoIdea').value='';
- if(style=='edit')return shareWalter('والتر ادیت کن: '+idea+' (عکس رو خودم می‌فرستم)');
- shareWalter('والتر عکس '+STYLES[style]+' بساز: '+idea);
-}
+$('styles').innerHTML=STYLES.map((s,i)=>`<button class="stylecard${s[0]==style?' sel':''}" data-s="${s[0]}" style="animation-delay:${i*.07}s" onclick="pickStyle('${s[0]}')"><img src="${s[2]}" alt=""><span>${s[1]}</span></button>`).join('');
+function pickStyle(k){style=k;document.querySelectorAll('.stylecard').forEach(c=>c.classList.toggle('sel',c.dataset.s==k));
+ $('photoPrev').src=STYLES.find(s=>s[0]==k)[2];$('editBox').style.display=k=='edit'?'block':'none'}
+let editPhotoFile=null,descPhotoFile=null;
+$('editFile').onchange=e=>{const f=e.target.files[0];if(!f)return;editPhotoFile=f;
+ $('editPrev').src=URL.createObjectURL(f);$('editPrevBox').style.display='block';$('editName').textContent='عکس انتخاب شد: '+f.name};
+$('descFile').onchange=e=>{const f=e.target.files[0];if(!f)return;descPhotoFile=f;
+ $('descPrev').src=URL.createObjectURL(f);$('descPrevBox').style.display='block'};
+async function sendPhoto(){const idea=$('photoIdea').value.trim();
+ if(style=='edit'){if(!editPhotoFile)return alert('اول عکس رو انتخاب کن');
+  if(!idea)return alert('بنویس چی عوض بشه');$('photoIdea').value='';
+  await shareFile(editPhotoFile,'والتر ادیت کن: '+idea);return}
+ if(!idea)return alert('اول ایده رو بنویس');$('photoIdea').value='';
+ shareWalter('والتر عکس '+STYLES.find(s=>s[0]==style)[1]+' بساز: '+idea)}
+async function sendDescribe(){if(!descPhotoFile)return alert('اول عکس رو انتخاب کن');
+ await shareFile(descPhotoFile,'والتر این عکس چیه و این شخص کیه؟')}
 const TOPICS=['خانه‌ای از شیرینی','نبرد شوالیه و اژدها','شهری روی ابرها','گربه فضانورد','جنگل جادویی','مسابقه در باران','ربات مهربان','جزیره گنج','قطار روی دریا','باغی در ماه'];
 const topic=TOPICS[(Math.floor(Date.now()/864e5)+7)%TOPICS.length];
-$('topic').textContent='موضوع امروز: '+topic;
-$('heroTopic').textContent='موضوع امروز: '+topic;
+$('topic').textContent='موضوع امروز: '+topic;$('heroTopic').textContent='✨ موضوع امروز: '+topic;
 function sendGame(){const idea=$('gameIdea').value.trim();if(!idea)return alert('ایده رو بنویس');$('gameIdea').value='';
  shareWalter('والتر بازی عکس امروز، موضوع «'+topic+'»: '+idea)}
-function sendWrite(){const t=$('writeIn').value.trim();if(!t)return;$('writeIn').value='';
- const kind=$('writeKind').value;
- shareWalter(kind=='شعر'?'والتر شعر '+$('mood').value+' بنویس درباره: '+t:'والتر '+kind+' بنویس: '+t)}
+let mood='عاشقانه';
+$('moods').innerHTML=['عاشقانه','غمگین','شاد','حماسی','آروم'].map(m=>`<button class="chip${m==mood?' sel':''}" onclick="pickMood('${m}',this)">${m}</button>`).join('');
+function pickMood(m,el){mood=m;document.querySelectorAll('#moods .chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+function sendWrite(){const t=$('writeIn').value.trim();if(!t)return;$('writeIn').value='';const kind=$('writeKind').value;
+ shareWalter(kind=='شعر'?'والتر شعر '+mood+' بنویس درباره: '+t:'والتر '+kind+' بنویس: '+t)}
 function sendTranslate(){const t=$('trIn').value.trim();if(!t)return;$('trIn').value='';
  shareWalter('والتر ترجمه کن '+$('lang').value+': '+t)}
-// زیرنویس و تغییر صدا کامل داخل گوشی است و مدل بیرونی ندارد
+// ---------- برش ویدیو داخل گوشی: زمان و اندازه ----------
+function trimUI(id){return `<div class="trim" id="trim-${id}" style="display:none"><h3>✂️ برش ویدیو</h3>
+<p class="note">شروع و پایان و اندازه رو انتخاب کن. پیش‌نمایش زنده‌ست.</p>
+<canvas class="trimprev" id="tc-${id}"></canvas>
+<label>شروع: <b id="tsl-${id}">۰</b> ثانیه</label><input type="range" id="ts-${id}" min="0" max="0" step="0.1" value="0">
+<label>پایان: <b id="tel-${id}">۰</b> ثانیه</label><input type="range" id="te-${id}" min="0" max="0" step="0.1" value="0">
+<div class="row"><select id="tsz-${id}"><option value="orig">اندازه اصلی</option><option value="9:16">عمودی ۹:۱۶</option>
+<option value="1:1">مربع ۱:۱</option><option value="16:9">افقی ۱۶:۹</option><option value="4:5">۴:۵</option><option value="custom">اندازه دلخواه</option></select>
+<select id="tq-${id}"><option value="720">کیفیت ۷۲۰</option><option value="480">کیفیت ۴۸۰</option><option value="1080">کیفیت ۱۰۸۰</option></select></div>
+<div class="row" id="tcustom-${id}" style="display:none"><input type="number" id="tw-${id}" placeholder="پهنا" min="144" max="1920">
+<input type="number" id="th-${id}" placeholder="بلندی" min="144" max="1920"></div>
+<button class="btn" onclick="exportTrim('${id}')">برش بزن و بفرست</button>
+<button class="btn btn2" onclick="exportTrim('${id}',true)">برش بزن و دانلود کن</button>
+<p class="note" id="tout-${id}"></p></div>`}
+$('trimSubs').innerHTML=trimUI('subs');$('trimVoice').innerHTML=trimUI('voice');
+const trims={};
+function setupTrim(id,video,file){const box=$('trim-'+id);box.style.display='block';
+ const T=trims[id]={video,file,raf:0};const s=$('ts-'+id),e=$('te-'+id);
+ const ready=()=>{const d=video.duration||0;s.max=e.max=d;s.value=0;e.value=d;upd()};
+ if(video.readyState>=1)ready();else video.onloadedmetadata=ready;
+ function upd(){let a=+s.value,b=+e.value;if(b<a+.2){if(document.activeElement==s)b=a+.2;else a=b-.2;s.value=a;e.value=b}
+  $('tsl-'+id).textContent=a.toFixed(1);$('tel-'+id).textContent=b.toFixed(1);
+  if(video.currentTime<a||video.currentTime>b)video.currentTime=a;draw()}
+ s.oninput=e.oninput=upd;$('tsz-'+id).onchange=()=>{$('tcustom-'+id).style.display=$('tsz-'+id).value=='custom'?'grid':'none';draw()};
+ $('tq-'+id).onchange=draw;$('tw-'+id).oninput=$('th-'+id).oninput=draw;
+ video.ontimeupdate=()=>{if(video.currentTime>+$('te-'+id).value){video.pause();video.currentTime=+$('ts-'+id).value}draw()};
+ function size(){const q=+$('tq-'+id).value,v=$('tsz-'+id).value,vw=video.videoWidth||640,vh=video.videoHeight||360;
+  if(v=='custom')return[Math.min(1920,Math.max(144,+$('tw-'+id).value||720)),Math.min(1920,Math.max(144,+$('th-'+id).value||1280))];
+  if(v=='orig'){const k=Math.min(1,q/Math.max(vw,vh));return[Math.round(vw*k/2)*2,Math.round(vh*k/2)*2]}
+  const[a,b]=v.split(':').map(Number);return a>=b?[q,Math.round(q*b/a/2)*2]:[Math.round(q*a/b/2)*2,q]}
+ function draw(){const c=$('tc-'+id),[w,h]=size();if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+  const vw=video.videoWidth,vh=video.videoHeight;if(!vw)return;
+  const k=Math.max(w/vw,h/vh),dw=vw*k,dh=vh*k;
+  c.getContext('2d').drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh)}
+ T.draw=draw;T.size=size;
+ (function loop(){draw();T.raf=requestAnimationFrame(loop)})();
+ return T}
+async function exportTrim(id,onlyDownload){const T=trims[id];if(!T)return;
+ const out=$('tout-'+id),video=T.video,a=+$('ts-'+id).value,b=+$('te-'+id).value;
+ const c=$('tc-'+id);T.draw();
+ if(!c.captureStream||!window.MediaRecorder){out.textContent='مرورگر گوشی برش ویدیو رو پشتیبانی نمی‌کنه.';return}
+ out.textContent='دارم برش می‌زنم… صبر کن.';
+ const stream=c.captureStream(30);
+ try{const vs=video.captureStream?video.captureStream():null;
+  if(vs)vs.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined),chunks=[];
+ rec.ondataavailable=e=>chunks.push(e.data);
+ const done=new Promise(r=>rec.onstop=r);
+ video.pause();video.currentTime=a;
+ await new Promise(r=>{video.onseeked=r;setTimeout(r,600)});
+ rec.start(200);await video.play().catch(()=>{});
+ await new Promise(r=>{const iv=setInterval(()=>{T.draw();
+   if(video.currentTime>=b||video.ended){clearInterval(iv);r()}},50)});
+ video.pause();rec.stop();await done;
+ const blob=new Blob(chunks,{type:'video/webm'});
+ const file=new File([blob],'walter-trim.webm',{type:'video/webm'});
+ out.textContent='برش آماده شد: '+(b-a).toFixed(1)+' ثانیه، '+c.width+'×'+c.height;
+ if(onlyDownload)download(URL.createObjectURL(blob),'walter-trim.webm');
+ else await shareFile(file,'والتر این تکه ویدیو رو ببین')}
+// زیرنویس داخل گوشی
 let srtText='',cues=[];
-$('vidFile').onchange=e=>{const f=e.target.files[0];if(f)$('vid').src=URL.createObjectURL(f)};
-function ts(s){const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(Math.floor(s%60)).padStart(2,'0'),ms=String(Math.floor(s%1*1000)).padStart(3,'0');return `${h}:${m}:${x},${ms}`}
+$('vidFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$('vid');
+ v.src=URL.createObjectURL(f);v.style.display='block';setupTrim('subs',v,f)};
+function ts(s){const p=(n,l=2)=>String(n).padStart(l,'0');
+ return `${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(Math.floor(s%60))},${p(Math.floor(s%1*1000),3)}`}
 function makeSubs(){const text=$('subText').value.trim();if(!text)return alert('متن حرف‌ها رو بنویس');$('subText').value='';
  const parts=text.split(/(?<=[.!؟\n])\s+/).map(s=>s.trim()).filter(Boolean);
- const dur=isFinite($('vid').duration)&&$('vid').duration>0?$('vid').duration:parts.length*3;
- const each=dur/parts.length;cues=parts.map((p,i)=>({a:i*each,b:(i+1)*each,t:p}));
+ const a=trims.subs?+$('ts-subs').value:0,b=trims.subs?+$('te-subs').value:0;
+ const dur=b>a?b-a:(isFinite($('vid').duration)&&$('vid').duration>0?$('vid').duration:parts.length*3);
+ const each=dur/parts.length;cues=parts.map((p,i)=>({a:a+i*each,b:a+(i+1)*each,t:p}));
  srtText=cues.map((c,i)=>(i+1)+'\n'+ts(c.a)+' --> '+ts(c.b)+'\n'+c.t).join('\n\n');
  $('srtDl').style.display='block';alert('زیرنویس آماده‌ست. ویدیو رو پخش کن.')}
-$('vid').ontimeupdate=()=>{const c=cues.find(c=>$('vid').currentTime>=c.a&&$('vid').currentTime<c.b);$('cue').textContent=c?c.t:''};
-let actx;
+$('vid').addEventListener('timeupdate',()=>{const c=cues.find(c=>$('vid').currentTime>=c.a&&$('vid').currentTime<c.b);
+ $('cue').textContent=c?c.t:''});
+// تغییر صدا داخل گوشی
+let fx='deep',actx;
+$('fxChips').innerHTML=[['deep','بم'],['thin','زیر'],['robot','ربات'],['echo','اکو'],['bass','باس'],['phone','تلفنی']]
+ .map(f=>`<button class="chip${f[0]==fx?' sel':''}" onclick="pickFx('${f[0]}',this)">${f[1]}</button>`).join('');
+function pickFx(f,el){fx=f;document.querySelectorAll('#fxChips .chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+$('audFile').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(f.type.startsWith('video')){const v=$('voiceVid');v.src=URL.createObjectURL(f);v.style.display='block';setupTrim('voice',v,f)}
+ else{$('voiceVid').style.display='none';$('trim-voice').style.display='none'}};
 async function fxGraph(dest){const f=$('audFile').files[0];if(!f)throw 0;
  actx=actx||new(window.AudioContext||window.webkitAudioContext)();
  const buf=await actx.decodeAudioData(await f.arrayBuffer());
- const src=actx.createBufferSource();src.buffer=buf;let node=src;const fx=$('fx').value;
- if(fx=='deep'||fx=='thin'){src.playbackRate.value=fx=='deep'?.72:1.45}
- if(fx=='bass'||fx=='phone'){const fl=actx.createBiquadFilter();fl.type=fx=='bass'?'lowshelf':'bandpass';fl.frequency.value=fx=='bass'?180:1200;if(fx=='bass')fl.gain.value=14;node.connect(fl);node=fl}
- if(fx=='echo'){const d=actx.createDelay();d.delayTime.value=.28;const g=actx.createGain();g.gain.value=.4;node.connect(d);d.connect(g);g.connect(dest)}
- if(fx=='robot'){const o=actx.createOscillator();o.frequency.value=55;const g=actx.createGain();g.gain.value=.5;o.connect(g);const ring=actx.createGain();g.connect(ring.gain);node.connect(ring);node=ring;o.start()}
+ const src=actx.createBufferSource();src.buffer=buf;let node=src;
+ if(fx=='deep'||fx=='thin')src.playbackRate.value=fx=='deep'?.72:1.45;
+ if(fx=='bass'||fx=='phone'){const fl=actx.createBiquadFilter();fl.type=fx=='bass'?'lowshelf':'bandpass';
+  fl.frequency.value=fx=='bass'?180:1200;if(fx=='bass')fl.gain.value=14;node.connect(fl);node=fl}
+ if(fx=='echo'){const d=actx.createDelay();d.delayTime.value=.28;const g=actx.createGain();g.gain.value=.4;
+  node.connect(d);d.connect(g);g.connect(dest)}
+ if(fx=='robot'){const o=actx.createOscillator();o.frequency.value=55;const g=actx.createGain();g.gain.value=.5;
+  o.connect(g);const ring=actx.createGain();g.connect(ring.gain);node.connect(ring);node=ring;o.start()}
  node.connect(dest);return src}
 async function playFx(){try{const s=await fxGraph(actx.destination);s.start()}catch(e){$('voiceOut').textContent='اول فایل صدا یا ویدیو رو انتخاب کن.'}}
-async function recordFx(){try{
- if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)()}
- const md=actx.createMediaStreamDestination();const s=await fxGraph(md);
+async function recordFx(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ const md=actx.createMediaStreamDestination(),s=await fxGraph(md);
  const rec=new MediaRecorder(md.stream),chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
- rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));$('audOut').src=url;$('audOut').style.display='block';download(url,'walter-voice.webm')};
+ rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
+  $('audOut').src=url;$('audOut').style.display='block';download(url,'walter-voice.webm')};
  rec.start();s.start();s.onended=()=>rec.stop();$('voiceOut').textContent='دارم ضبط می‌کنم… وقتی تموم شد دانلود می‌شه.';
  }catch(e){$('voiceOut').textContent='اول فایل صدا یا ویدیو رو انتخاب کن.'}}
-// تمام‌صفحه و زوم عکس: دو انگشت، دکمه و کشیدن
+// پروفایل واقعی تلگرام
+$('pGal').innerHTML=['assets/style-natural.svg','assets/style-mappa-fight.svg','assets/style-ghibli.svg','assets/style-scribble.svg']
+ .map(s=>`<img src="${s}" alt="" onclick="openLight('${s}')">`).join('');
+function showProfile(u){if(!u)return;
+ $('pName').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'کاربر تلگرام';
+ $('pUser').textContent=u.username?'@'+u.username:'';
+ $('pBio').textContent=u.bio||'بیویی تو پروفایلت نیست.';
+ if(u.photo_url)$('pPhoto').src=u.photo_url}
+(function(){try{const tg=window.Telegram&&Telegram.WebApp;
+ if(tg){tg.ready();tg.expand();showProfile(tg.initDataUnsafe&&tg.initDataUnsafe.user)}
+ const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('profile')){const p=JSON.parse(decodeURIComponent(h.get('profile')));
+  if(p.bio)$('pBio').textContent=p.bio;else if(p.first_name)showProfile(p)}
+ }catch(e){}})();
+function connectProfile(){location.href='https://t.me/walteruyt_ai_bot?start=profile'}
+// تمام‌صفحه و زوم عکس
 let z=1,zx=0,zy=0;
 function applyZ(){$('lightImg').style.transform=`translate(calc(-50% + ${zx}px),calc(-50% + ${zy}px)) scale(${z})`}
-function zoomBy(f){z=Math.min(5,Math.max(1,z*f));if(z==1){zx=zy=0}applyZ()}
+function zoomBy(f){z=Math.min(5,Math.max(1,z*f));if(z==1)zx=zy=0;applyZ()}
 function openLight(src){$('lightImg').src=src;z=1;zx=zy=0;applyZ();$('light').classList.add('on')}
 function closeLight(){$('light').classList.remove('on')}
-document.querySelectorAll('.card img,.hero img').forEach(i=>i.onclick=e=>{e.stopPropagation();openLight(i.src)});
-let ptrs=new Map(),pinchD=0,lastX=0,lastY=0;
-const light=$('light');
+let ptrs=new Map(),pinchD=0,lastX=0,lastY=0;const light=$('light');
 light.addEventListener('pointerdown',e=>{if(e.target.tagName=='BUTTON')return;
  ptrs.set(e.pointerId,[e.clientX,e.clientY]);lastX=e.clientX;lastY=e.clientY;
  if(ptrs.size==2){const p=[...ptrs.values()];pinchD=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])}});
-light.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;
- ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+light.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptrs.size==2){const p=[...ptrs.values()],d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);
   if(pinchD>0)zoomBy(d/pinchD);pinchD=d}
  else if(z>1){zx+=e.clientX-lastX;zy+=e.clientY-lastY;applyZ()}
