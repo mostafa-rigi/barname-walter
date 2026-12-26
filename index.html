@@ -12,53 +12,50 @@ background:radial-gradient(120% 60% at 85% -10%,#4a2a9e 0%,transparent 55%),radi
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,60px) scale(1.15)}}
 .star{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.25;pointer-events:none;z-index:0;animation:tw 3.4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.75;transform:scale(1.25)}}
-header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;padding:14px 16px calc(10px);
-background:linear-gradient(180deg,rgba(26,17,69,.96),rgba(26,17,69,.78));backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:center;min-height:68px;padding:14px 18px;background:#2a1458;border-bottom:1px solid rgba(255,255,255,.06)}
 .logo{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:27px;font-weight:900;color:#fff;flex:none;
 background:linear-gradient(135deg,#9d6bff,#6a2ff2 55%,#ff4f9a);box-shadow:0 8px 24px rgba(124,77,255,.55),inset 0 1px 0 rgba(255,255,255,.45);animation:logopulse 4s ease-in-out infinite}
 @keyframes logopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05) rotate(-2deg)}}
-header .tt{flex:1;min-width:0}header h1{margin:0;font-size:21px;line-height:1.25}
-header .sub{margin:2px 0 0;color:var(--mut);font-size:12.5px}
-#back{display:none;border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;font:inherit;font-weight:bold;font-size:15px;box-shadow:0 6px 18px rgba(255,79,154,.4)}
+header .tt{text-align:center}header h1{margin:0;font-size:22px;line-height:1.25;font-weight:700}
+header .sub{display:none}.logo{display:none}
+#back{display:none;position:absolute;right:18px;width:64px;height:64px;border:0;border-radius:50%;background:#3d3a46;color:#fff;font:inherit;font-size:30px}
 #back:active{transform:scale(.94)}
-main{position:relative;z-index:1;padding:16px 16px 118px;max-width:640px;margin:auto}
-.hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:20px;border:1px solid rgba(255,255,255,.16);
+main{position:relative;z-index:1;padding:18px 18px 118px;max-width:640px;margin:auto}
+.hero{position:relative;border-radius:34px;overflow:hidden;margin-bottom:34px;border:1px solid rgba(255,255,255,.16);
 box-shadow:0 22px 50px rgba(0,0,0,.5);animation:rise .7s cubic-bezier(.2,.9,.25,1) both}
-.hero .ph{height:330px;overflow:hidden}
+.hero .ph{height:305px;overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
 @keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.16) translateY(-14px)}}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,35,.12) 30%,rgba(10,6,35,.55) 62%,rgba(10,6,35,.94) 100%)}
-.hero .in{position:absolute;inset:auto 0 0;padding:20px}
-.hero h2{margin:0 0 6px;font-size:32px;text-shadow:0 3px 18px rgba(0,0,0,.6)}
-.hero p{margin:0;color:#efeaff;line-height:1.9;font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 15px;font-weight:bold;font-size:14px}
-.pill.topic{background:linear-gradient(135deg,#ff6fae,var(--pink));box-shadow:0 8px 22px rgba(255,79,154,.5);animation:floaty 3.6s ease-in-out infinite}
-.pill.free{background:rgba(20,14,55,.72);border:1px solid rgba(255,201,60,.55);color:var(--gold)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,35,.02) 25%,rgba(10,6,35,.28) 58%,rgba(10,6,35,.72) 100%)}
+.hero .in{position:absolute;inset:auto 0 0;padding:18px 24px 20px;text-align:right}
+.hero h2{margin:0 0 4px;font-size:34px;line-height:1.35;text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.hero p{margin:0;color:#fff;line-height:1.65;font-size:16.5px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.pills{display:grid;justify-items:start;gap:10px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:11px 26px;font-weight:800;font-size:17px}
+.pill.topic{background:#ff4f9a;box-shadow:0 10px 24px rgba(255,79,154,.45);animation:floaty 3.6s ease-in-out infinite}
+.pill.coins{background:#3d360d;color:#ffc93c;min-width:225px}.pill.coins i{font-style:normal;color:#ff9d00;font-size:25px}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.ask{margin:4px 2px 6px;font-size:26px;animation:rise .7s .08s cubic-bezier(.2,.9,.25,1) both}
-.asksub{margin:0 2px 18px;color:var(--mut);line-height:1.9;animation:rise .7s .14s cubic-bezier(.2,.9,.25,1) both}
+.ask{margin:0 0 8px;font-size:30px;line-height:1.45;text-align:right;animation:rise .7s .08s cubic-bezier(.2,.9,.25,1) both}
+.asksub{margin:0 0 26px;color:#cfc8ff;font-size:17px;line-height:1.75;text-align:right;animation:rise .7s .14s cubic-bezier(.2,.9,.25,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
-.card{position:relative;display:block;width:100%;text-align:right;border:1px solid rgba(255,255,255,.14);border-radius:26px;overflow:hidden;
-background:var(--panel);color:#fff;margin:0 0 18px;padding:0;font:inherit;cursor:pointer;
+.card{position:relative;display:block;width:100%;text-align:right;border:1px solid rgba(255,255,255,.14);border-radius:34px;overflow:hidden;
+background:#241457;color:#fff;margin:0 0 24px;padding:0;font:inherit;cursor:pointer;
 box-shadow:0 16px 38px rgba(0,0,0,.45);animation:rise .65s cubic-bezier(.2,.9,.25,1) both;transition:transform .18s ease,box-shadow .18s ease}
 .card:active{transform:scale(.972);box-shadow:0 8px 22px rgba(0,0,0,.5)}
-.card .ph{height:252px;overflow:hidden;position:relative}
-.card img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease;animation:cardpan 16s ease-in-out infinite alternate;will-change:transform}
+.card .ph{height:215px;overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;opacity:1;animation:cardpan 16s ease-in-out infinite alternate;will-change:transform}
 .card img.ld{opacity:1}
 @keyframes cardpan{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.13) translateX(-10px)}}
-.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(13,8,40,.88) 100%)}
+.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(13,8,40,.28) 100%)}
 .card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(130%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
 @keyframes shine{0%,72%{transform:translateX(130%)}92%,100%{transform:translateX(-130%)}}
-.badge{position:absolute;top:14px;inset-inline-start:14px;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:26px;
-background:linear-gradient(135deg,rgba(157,107,255,.95),rgba(106,47,242,.95));box-shadow:0 10px 24px rgba(106,47,242,.55),inset 0 1px 0 rgba(255,255,255,.5);animation:floaty 4.2s ease-in-out infinite}
-.tag{position:absolute;top:16px;inset-inline-end:14px;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:bold;
-background:linear-gradient(135deg,#ffb03a,var(--pink));box-shadow:0 6px 16px rgba(255,79,154,.45)}
-.card .in{position:absolute;inset:auto 0 0;padding:16px 18px}
-.card b{display:block;font-size:24px;margin-bottom:4px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
-.card .ds{display:block;color:#e7e1ff;font-size:14.5px;line-height:1.8;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.start{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:#3a1d8f;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14.5px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.start i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;font-size:14px;animation:nudge 1.8s ease-in-out infinite}
+.badge{position:absolute;top:18px;right:18px;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:#7c3aed;box-shadow:0 12px 26px rgba(106,47,242,.5);animation:floaty 4.2s ease-in-out infinite}
+.tag{position:absolute;bottom:14px;right:18px;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700;background:rgba(0,0,0,.72);color:#fff}
+.card .in{position:relative;display:block;padding:20px 24px 22px;background:#241457;min-height:104px}
+.card b{display:block;font-size:27px;line-height:1.4;margin:0 0 4px 78px}
+.card .ds{display:block;color:#cfc8ff;font-size:16px;line-height:1.65;margin-left:78px}
+.start{position:absolute;left:24px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#7c3aed;color:#fff;font-size:0;box-shadow:0 12px 26px rgba(106,47,242,.5)}
+.start i{font-style:normal;font-size:34px;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
 .subbar{display:inline-block;margin-top:11px;background:rgba(0,0,0,.72);border-radius:10px;padding:7px 13px;font-size:14px}
 .subbar em{font-style:normal;color:var(--gold)}
@@ -106,17 +103,18 @@ video,audio{width:100%;margin:9px 0;border-radius:18px;background:#000}
 #light .bar{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline:14px;display:flex;gap:9px;justify-content:space-between;z-index:2}
 #light button{border:0;border-radius:999px;padding:13px 19px;font:inherit;font-size:16px;font-weight:bold;background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(10px)}
 #light button:active{transform:scale(.93)}
+@media(max-width:430px){.hero .ph{height:285px}.hero h2{font-size:31px}.hero p{font-size:15.5px}.pill{font-size:16px;padding:10px 20px}.pill.coins{min-width:205px}.ask{font-size:28px}.asksub{font-size:16px}.card .ph{height:198px}.badge{width:58px;height:58px;font-size:27px}.card b{font-size:25px}.card .ds{font-size:15px}.start{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div>
 <header><div class="logo">W</div><div class="tt"><h1 id="title">برنامه والتر</h1><p class="sub">ابزارهای خلاقانه برای شما</p></div>
-<button id="back" onclick="home()">برگرد</button></header>
+<button id="back" onclick="home()" aria-label="برگرد">›</button></header>
 <main>
 <div id="home">
- <div class="hero"><div class="ph"><img src="assets/banner.jpg" alt=""></div><div class="shade"></div><div class="in">
+ <div class="hero"><div class="ph"><img src="assets/banner.svg" alt=""></div><div class="shade"></div><div class="in">
  <h2>سلام! من والترم.</h2>
- <p>عکس، ویدیو، صدا، ترجمه و متن؛ همه‌ش این‌جاست. خودم با مدل خودمون می‌سازم و تو گروه جواب می‌دم.</p>
- <div class="pills"><span class="pill topic" id="heroTopic"></span><span class="pill free">رایگان، بدون ثبت‌نام</span></div>
+ <p>عکس، ویدیو، صدا، ترجمه و متن؛ همه‌ش این‌جاست. ثبت‌نام هم لازم نیست.</p>
+ <div class="pills"><span class="pill coins"><i>◉</i> ۳۰ سکه داری</span><span class="pill topic" id="heroTopic"></span></div>
  </div></div>
  <h2 class="ask">امروز چی می‌خوای بسازی؟</h2>
  <p class="asksub">روی هر کارت بزن. عکس روی هر کارت نمونه همون کاره.</p>
@@ -185,18 +183,17 @@ for(let i=0;i<26;i++){const s=document.createElement('div');s.className='star';
  s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';
  s.style.animationDelay=(Math.random()*3.4)+'s';document.body.appendChild(s)}
 const TOOLS=[
-['photo','ساخت و ادیت عکس','ماپا، جیبلی، خط‌خطی، طبیعی و ادیت','assets/natural.jpg','📷','محبوب',''],
-['subs','زیرنویس ویدیو','افزودن زیرنویس فارسی به ویدیوها','assets/subs.jpg','🎬','','<span class="subbar">زندگی زیباست <em>وقتی به آن لبخند می‌زنی</em></span>'],
-['voice','تغییر صدا','صدای خود را متفاوت کنید','assets/voice.jpg','🎙️','','<span class="wave">'+Array.from({length:26},(_,i)=>`<i style="height:${26+Math.round(58*Math.abs(Math.sin(i*.85)))}%;animation-delay:${(i%9)*.11}s"></i>`).join('')+'</span>'],
-['translate','ترجمه','ترجمه فوری متن','assets/ghibli.jpg','🌐','','<span class="bubbles"><span>سلام، چطور می‌تونم کمکت کنم؟</span><span class="en">Hello, how can I help you?</span></span>'],
-['write','متن و شعر','شعر واقعی، کپشن، داستان و پیام','assets/scribble.jpg','✍️','',''],
-['describe','توضیح عکس','این عکس چیه و این شخص کیه؟','assets/mappa.jpg','🔎','',''],
-['game','بازی عکس روزانه','موضوع امروز و رای گروه','assets/game.jpg','🎮','روزانه','<span class="progress"><i></i></span>']];
+['photo','ساخت و ادیت عکس','ماپا، جیبلی، خط‌خطی، طبیعی و ادیت','assets/natural.svg','📷','نمونه عکس طبیعی',''],
+['subs','زیرنویس ویدیو','افزودن زیرنویس فارسی به ویدیوها','assets/subs.jpg','🎬','نمونه زیرنویس','<span class="subbar">زندگی زیباست <em>وقتی به آن لبخند می‌زنی</em></span>'],
+['voice','تغییر صدا','صدای خود را متفاوت کنید','assets/voice.jpg','🎙️','نمونه تغییر صدا','<span class="wave">'+Array.from({length:26},(_,i)=>`<i style="height:${26+Math.round(58*Math.abs(Math.sin(i*.85)))}%;animation-delay:${(i%9)*.11}s"></i>`).join('')+'</span>'],
+['translate','ترجمه','ترجمه فوری متن','assets/ghibli.jpg','🌐','نمونه ترجمه','<span class="bubbles"><span>سلام، چطور می‌تونم کمکت کنم؟</span><span class="en">Hello, how can I help you?</span></span>'],
+['write','متن و شعر','شعر واقعی، کپشن، داستان و پیام','assets/scribble.jpg','✍️','نمونه متن و شعر',''],
+['describe','توضیح عکس','این عکس چیه و این شخص کیه؟','assets/mappa.jpg','🔎','نمونه توضیح عکس',''],
+['game','بازی عکس روزانه','موضوع امروز و رای گروه','assets/game.jpg','🎮','نمونه بازی روزانه','<span class="progress"><i></i></span>']];
 $('cards').innerHTML=TOOLS.map((t,i)=>`<button class="card" style="animation-delay:${.16+i*.09}s" onclick="openTool('${t[0]}','${t[1]}')">
 <span class="ph" style="display:block"><img src="${t[3]}" alt="" onload="this.classList.add('ld')">
-<span class="shade"></span><span class="shine"></span><span class="badge">${t[4]}</span>${t[5]?`<span class="tag">★ ${t[5]}</span>`:''}
-<span class="in"><b>${t[1]}</b><span class="ds">${t[2]}</span>${t[6]}
-<span class="start">شروع کنید <i>←</i></span></span></span></button>`).join('');
+<span class="shade"></span><span class="shine"></span><span class="badge">${t[4]}</span>${t[5]?`<span class="tag">${t[5]}</span>`:''}
+</span><span class="in"><b>${t[1]}</b><span class="ds">${t[2]}</span>${t[6]}<span class="start"><i>‹</i></span></span></button>`).join('');
 function setNav(id){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id))}
 function openTool(id,t){$('home').style.display='none';document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
  const el=$(id);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
@@ -225,7 +222,7 @@ function sendPhoto(){
  shareWalter('والتر عکس '+STYLES[style]+' بساز: '+idea);
 }
 const TOPICS=['خانه‌ای از شیرینی','نبرد شوالیه و اژدها','شهری روی ابرها','گربه فضانورد','جنگل جادویی','مسابقه در باران','ربات مهربان','جزیره گنج','قطار روی دریا','باغی در ماه'];
-const topic=TOPICS[Math.floor(Date.now()/864e5)%TOPICS.length];
+const topic=TOPICS[(Math.floor(Date.now()/864e5)+7)%TOPICS.length];
 $('topic').textContent='موضوع امروز: '+topic;
 $('heroTopic').textContent='موضوع امروز: '+topic;
 function sendGame(){const idea=$('gameIdea').value.trim();if(!idea)return alert('ایده رو بنویس');$('gameIdea').value='';
