@@ -1,351 +1,146 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>برنامه والتر</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#14102b;color:#fff;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:rgba(20,16,43,.94);padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #342b63}
-header h1{font-size:21px;margin:0;flex:1}
-.back{background:#2a2160;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px;display:none}
-main{padding:16px;max-width:560px;margin:auto}
-.hero{border-radius:24px;overflow:hidden;position:relative;margin-bottom:18px;animation:rise .5s ease}
-.hero img{width:100%;height:250px;object-fit:cover;display:block;filter:brightness(.75)}
-.hero div{position:absolute;inset:auto 16px 16px}
-.hero h2{margin:0 0 6px;font-size:28px}.hero p{margin:0;line-height:1.9}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#211a4d;border:1px solid #3a2f78;border-radius:22px;overflow:hidden;color:#fff;text-align:right;padding:0;cursor:pointer;animation:rise .55s ease both;transition:transform .15s}
-.card:active{transform:scale(.97)}
-.card img{width:100%;height:150px;object-fit:cover;display:block}
-.card b{display:block;font-size:18px;padding:12px 14px 4px}
-.card span{display:block;color:#cfc8ff;font-size:13px;line-height:1.8;padding:0 14px 14px}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-section{display:none;animation:rise .35s ease}
-section.on{display:block}
-textarea,input,select{width:100%;background:#211a4d;color:#fff;border:1px solid #463a8f;border-radius:16px;padding:14px;font:inherit;margin:8px 0;line-height:1.9}
-.btn{width:100%;background:#e84393;color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:bold;font-size:17px;margin:10px 0;cursor:pointer}
-.btn2{background:#2a2160}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{background:#2a2160;color:#fff;border:1px solid #463a8f;border-radius:999px;padding:10px 14px;font:inherit;cursor:pointer}
-.chip.sel{background:#e84393;border-color:#e84393}
-.out{background:#211a4d;border-radius:18px;padding:16px;line-height:2;white-space:pre-wrap;margin:12px 0;display:none}
-.out.on{display:block}
-.result{width:100%;border-radius:20px;display:none;margin:12px 0;cursor:zoom-in}
-.result.on{display:block;animation:rise .4s ease}
-.note{color:#cfc8ff;line-height:1.9;font-size:14px}
-.spin{display:none;text-align:center;padding:18px;color:#ffd6ea}
-.spin.on{display:block}
-video,audio{width:100%;border-radius:18px;margin:10px 0;background:#000}
-.vwrap{position:relative}.cue{position:absolute;bottom:54px;right:8px;left:8px;text-align:center;background:rgba(0,0,0,.65);border-radius:10px;padding:6px;font-size:18px;line-height:1.8;display:none}
-.entry{background:#211a4d;border-radius:18px;padding:12px;margin:12px 0}
-.entry img{width:100%;border-radius:14px;cursor:zoom-in}
-.row{display:flex;gap:10px}.row>*{flex:1}
-#light{position:fixed;inset:0;background:#000;z-index:50;display:none;overflow:hidden;touch-action:none}
-#light.on{display:block}
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>برنامه والتر</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#14102b;color:#fff}
+header{position:sticky;top:0;background:#1d1745;padding:14px;display:flex;align-items:center;gap:10px;z-index:5}
+header h1{font-size:20px;margin:0;flex:1}button{font-family:inherit;cursor:pointer}
+#back{display:none;background:#342a6e;color:#fff;border:0;border-radius:12px;padding:10px 14px}
+main{padding:14px;max-width:640px;margin:auto}.hero{border-radius:24px;overflow:hidden;position:relative;margin-bottom:16px}
+.hero img{width:100%;height:300px;object-fit:cover;display:block}.hero div{position:absolute;inset:auto 0 0;padding:18px;background:linear-gradient(transparent,#000c)}
+.card{display:block;width:100%;text-align:right;border:0;border-radius:22px;overflow:hidden;background:#241c55;color:#fff;margin:0 0 14px;padding:0;animation:up .45s both}
+.card img{width:100%;height:190px;object-fit:cover;display:block}.card b{display:block;font-size:21px;padding:14px 16px 4px}.card span{display:block;padding:0 16px 16px;color:#cfc8ff}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+section{display:none}section.on{display:block;animation:up .35s both}
+textarea,input,select{width:100%;border:0;border-radius:16px;padding:15px;font:inherit;margin:8px 0;background:#fff;color:#16122e}
+.btn{width:100%;border:0;border-radius:16px;padding:16px;background:#ff4f9a;color:#fff;font-size:18px;font-weight:bold;margin:8px 0}
+.btn2{background:#342a6e}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid #574aa8;background:#241c55;color:#fff;border-radius:999px;padding:10px 15px}.chip.sel{background:#ff4f9a;border-color:#ff4f9a}
+.note{color:#cfc8ff;line-height:1.9}.out{display:none;background:#241c55;border-radius:16px;padding:15px;line-height:2;white-space:pre-wrap}.out.on{display:block}
+video,audio{width:100%;margin:8px 0}.cue{text-align:center;font-size:20px;min-height:32px}
+#light{display:none;position:fixed;inset:0;background:#000;z-index:20}#light.on{display:block}
 #light img{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform:translate(-50%,-50%)}
-#light .bar{position:absolute;bottom:18px;right:0;left:0;display:flex;justify-content:center;gap:10px;z-index:2}
-#light button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit}
-</style>
-</head>
-<body>
-<header><button class="back" id="back" onclick="home()">›</button><h1 id="title">برنامه والتر</h1><span id="coins">🪙 ۳۰</span></header>
+#light button{position:absolute;top:14px;right:14px;border:0;border-radius:12px;padding:12px 16px;font-size:17px}
+</style></head><body>
+<header><button id="back" onclick="home()">برگرد</button><h1 id="title">برنامه والتر</h1></header>
 <main>
 <div id="home">
- <div class="hero"><img src="assets/mappa.jpg"><div><h2>سلام! من والترم.</h2><p>عکس، ویدیو، صدا، ترجمه و متن؛ همه‌ش این‌جاست. ثبت‌نام هم لازم نیست و رایگانه.</p></div></div>
- <h2>امروز چی می‌خوای بسازی؟</h2>
- <div class="grid" id="cards"></div>
- <p class="note">ساخت عکس رایگانه ولی برای هر اینترنت حدود هر ۴۵ ثانیه یک عکس می‌ده؛ اگه شلوغ بود کمی صبر کن و دوباره بزن.</p>
+ <div class="hero"><img src="assets/mappa.jpg"><div><h2>سلام! من والترم.</h2><p>عکس و متن رو خودم با مدل خودمون می‌سازم و تو گروه جواب می‌دم. رایگانه و ثبت‌نام لازم نیست.</p></div></div>
+ <div id="cards"></div>
 </div>
 
-<section id="photo">
- <h2>ساخت و ادیت عکس</h2>
- <div class="chips" id="styles"></div>
- <div id="editBox" style="display:none">
-   <input type="file" id="editFile" accept="image/*">
-   <img class="result" id="editPrev">
- </div>
- <textarea id="photoIdea" rows="3" placeholder="ایده‌ت رو بنویس؛ مثلاً مردی درحال فوتبال، یا برای ادیت: لباسش رو هودی مشکی کن"></textarea>
- <button class="btn" onclick="makePhoto()">بساز</button>
- <div class="spin" id="photoSpin">دارم می‌سازم… کمی صبر کن</div>
- <img class="result" id="photoOut" onclick="openLight(this.src)">
- <button class="btn btn2" id="photoDl" style="display:none" onclick="download(photoOut.src,'walter-photo.jpg')">دانلود عکس</button>
- <div class="out" id="photoErr"></div>
+<section id="photo"><h2>ساخت و ادیت عکس</h2>
+<p class="note">سبک رو انتخاب کن و ایده رو بنویس. با زدن دکمه، تلگرام باز می‌شه؛ گروه رو انتخاب کن و بفرست. خود والتر عکس رو با مدل خودمون می‌سازه و همون‌جا بهت جواب می‌ده.</p>
+<div class="chips" id="styles"></div>
+<textarea id="photoIdea" rows="3" placeholder="مثلاً مردی درحال فوتبال"></textarea>
+<button class="btn" onclick="sendPhoto()">بفرست برای والتر</button>
+<p class="note" id="editNote" style="display:none">برای ادیت: تو گروه خود عکس رو بفرست و زیرش بنویس والتر ادیت کن و چی عوض بشه؛ مثلاً لباسش رو هودی مشکی کن. خود آدم و صحنه می‌مونه.</p>
 </section>
 
-<section id="game">
- <h2>بازی عکس روزانه</h2>
- <p class="note" id="topic"></p>
- <input id="player" placeholder="اسمت">
- <textarea id="gameIdea" rows="3" placeholder="ایده عکست برای موضوع امروز"></textarea>
- <button class="btn" onclick="playGame()">عکسم رو بساز و وارد بازی کن</button>
- <div class="spin" id="gameSpin">دارم می‌سازم…</div>
- <div id="entries"></div>
- <h3>جدول امروز</h3><div class="out on" id="board"></div>
- <p class="note">گالری و سکه و جدول روی همین گوشی ذخیره می‌شه.</p>
-</section>
+<section id="game"><h2>بازی عکس روزانه</h2><p class="note" id="topic"></p>
+<textarea id="gameIdea" rows="3" placeholder="ایده‌ت برای موضوع امروز چیه؟"></textarea>
+<button class="btn" onclick="sendGame()">بفرست برای والتر</button>
+<p class="note">والتر عکس بازی رو تو گروه می‌سازه و بقیه همون‌جا می‌بینن و رای می‌دن.</p></section>
 
-<section id="subs">
- <h2>زیرنویس ویدیو</h2>
- <input type="file" id="vidFile" accept="video/*">
- <div class="vwrap"><video id="vid" controls playsinline></video><div class="cue" id="cue"></div></div>
- <textarea id="subText" rows="5" placeholder="متن حرف‌های ویدیو رو این‌جا بنویس"></textarea>
- <button class="btn" onclick="makeSubs()">زیرنویس رو بساز و روی ویدیو بذار</button>
- <button class="btn btn2" id="srtDl" style="display:none" onclick="downloadText(srtText,'walter.srt')">دانلود فایل زیرنویس</button>
- <div class="out" id="subOut"></div>
-</section>
+<section id="write"><h2>متن و شعر</h2>
+<select id="writeKind"><option>شعر</option><option>کپشن</option><option>داستان کوتاه</option><option>پست کانال</option><option>پیام</option><option>خلاصه</option><option>ساده‌کردن متن</option></select>
+<select id="mood"><option>عاشقانه</option><option>غمگین</option><option>شاد</option><option>حماسی</option><option>آروم</option></select>
+<textarea id="writeIn" rows="4" placeholder="موضوع یا متن رو بنویس"></textarea>
+<button class="btn" onclick="sendWrite()">بفرست برای والتر</button></section>
 
-<section id="voice">
- <h2>تغییر صدا</h2>
- <input type="file" id="audFile" accept="audio/*,video/*">
- <div class="chips" id="fx"></div>
- <button class="btn" onclick="playFx()">پخش با صدای تازه</button>
- <button class="btn btn2" onclick="recordFx()">ضبط و دانلود صدای تازه</button>
- <audio id="audOut" controls style="display:none"></audio>
- <div class="out" id="voiceOut"></div>
-</section>
+<section id="translate"><h2>ترجمه</h2>
+<select id="lang"><option value="فارسی ساده و خودمونی">به فارسی</option><option value="انگلیسی ساده">به انگلیسی</option><option value="عربی ساده">به عربی</option></select>
+<textarea id="trIn" rows="4" placeholder="متن رو بنویس"></textarea>
+<button class="btn" onclick="sendTranslate()">بفرست برای والتر</button></section>
 
-<section id="translate">
- <h2>ترجمه</h2>
- <select id="lang"><option value="انگلیسی">به انگلیسی</option><option value="فارسی">به فارسی</option><option value="عربی">به عربی</option><option value="ترکی">به ترکی</option></select>
- <textarea id="trIn" rows="4" placeholder="متن رو بنویس"></textarea>
- <div class="row"><button class="btn" onclick="doTranslate()">ترجمه کن</button><button class="btn btn2" onclick="dictate('trIn')">🎤 بگو</button></div>
- <div class="spin" id="trSpin">دارم ترجمه می‌کنم…</div>
- <div class="out" id="trOut"></div>
- <button class="btn btn2" onclick="speak(trOut.textContent)">🔊 بلند بخون</button>
-</section>
+<section id="describe"><h2>توضیح عکس</h2>
+<p class="note">تو گروه خود عکس رو بفرست و زیرش بنویس: والتر این عکس چیه و این شخص کیه؟ والتر همون‌جا جواب می‌ده و اگه مطمئن نباشه صادقانه می‌گه.</p>
+<button class="btn" onclick="shareWalter('والتر این عکس چیه و این شخص کیه؟')">باز کردن تلگرام</button></section>
 
-<section id="write">
- <h2>متن و شعر</h2>
- <select id="writeKind"><option>شعر</option><option>کپشن</option><option>داستان کوتاه</option><option>پست کانال</option><option>پیام</option><option>خلاصه</option><option>ساده‌کردن متن</option></select>
- <select id="mood"><option>عاشقانه</option><option>غمگین</option><option>شاد</option><option>حماسی</option><option>آروم</option></select>
- <textarea id="writeIn" rows="4" placeholder="موضوع یا متن رو بنویس"></textarea>
- <button class="btn" onclick="doWrite()">بنویس</button>
- <div class="spin" id="writeSpin">دارم می‌نویسم…</div>
- <div class="out" id="writeOut"></div>
-</section>
+<section id="subs"><h2>زیرنویس ویدیو</h2>
+<input type="file" id="vidFile" accept="video/*"><video id="vid" controls playsinline></video>
+<div class="cue" id="cue"></div>
+<textarea id="subText" rows="4" placeholder="حرف‌های ویدیو رو بنویس"></textarea>
+<button class="btn" onclick="makeSubs()">زیرنویس بساز</button>
+<button class="btn btn2" id="srtDl" style="display:none" onclick="downloadText(srtText,'walter.srt')">دانلود فایل زیرنویس</button></section>
 
-<section id="describe">
- <h2>توضیح عکس و شناختن شخص</h2>
- <input type="file" id="descFile" accept="image/*">
- <img class="result" id="descPrev" onclick="openLight(this.src)">
- <button class="btn" onclick="doDescribe()">بگو این عکس چیه و کیه</button>
- <div class="spin" id="descSpin">دارم نگاه می‌کنم…</div>
- <div class="out" id="descOut"></div>
-</section>
+<section id="voice"><h2>تغییر صدا</h2>
+<input type="file" id="audFile" accept="audio/*,video/*">
+<select id="fx"><option value="deep">بم</option><option value="thin">زیر</option><option value="robot">ربات</option><option value="echo">اکو</option><option value="bass">باس</option><option value="phone">تلفنی</option></select>
+<button class="btn" onclick="playFx()">پخش کن</button>
+<button class="btn btn2" onclick="recordFx()">ضبط و دانلود</button>
+<audio id="audOut" controls style="display:none"></audio><p class="note" id="voiceOut"></p></section>
 </main>
-
-<div id="light"><img id="lightImg"><div class="bar">
-<button onclick="zoomBy(1.3)">بزرگ‌تر</button><button onclick="zoomBy(0.75)">کوچک‌تر</button>
-<button onclick="download(lightImg.src,'walter-photo.jpg')">دانلود</button><button onclick="closeLight()">بستن</button>
-</div></div>
-
+<div id="light"><img id="lightImg"><button onclick="closeLight()">بستن</button></div>
 <script>
 const $=id=>document.getElementById(id);
-try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}
-const tools=[
- ['photo','ساخت و ادیت عکس','ماپا، جیبلی، خط‌خطی، طبیعی و ادیت','assets/natural.jpg'],
- ['game','بازی عکس روزانه','موضوع امروز، رای، سکه و جدول','assets/game.jpg'],
- ['subs','زیرنویس ویدیو','زیرنویس فارسی ساده روی ویدیو','assets/ghibli.jpg'],
- ['voice','تغییر صدا','بم، زیر، ربات، اکو و تلفنی','assets/scribble.jpg'],
- ['translate','ترجمه','متن و صدا، با بلندخواندن','assets/natural.jpg'],
- ['write','متن و شعر','شعر واقعی، کپشن، داستان و پیام','assets/ghibli.jpg'],
- ['describe','توضیح عکس','بگه عکس چیه و شخص کیه','assets/mappa.jpg']];
-$('cards').innerHTML=tools.map(t=>`<button class="card" onclick="openTool('${t[0]}','${t[1]}')"><img src="${t[3]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('');
+const TOOLS=[['photo','ساخت و ادیت عکس','ماپا، جیبلی، خط‌خطی، طبیعی و ادیت','assets/natural.jpg'],
+['game','بازی عکس روزانه','موضوع امروز و رای گروه','assets/game.jpg'],
+['write','متن و شعر','شعر واقعی، کپشن، داستان و پیام','assets/ghibli.jpg'],
+['translate','ترجمه','متن رو بفرست، ترجمه‌ش رو بگیر','assets/natural.jpg'],
+['describe','توضیح عکس','این عکس چیه و این شخص کیه؟','assets/scribble.jpg'],
+['subs','زیرنویس ویدیو','زیرنویس فارسی ساده روی ویدیو','assets/game.jpg'],
+['voice','تغییر صدا','بم، زیر، ربات، اکو و تلفنی','assets/mappa.jpg']];
+$('cards').innerHTML=TOOLS.map(t=>`<button class="card" onclick="openTool('${t[0]}','${t[1]}')"><img src="${t[3]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('');
 function openTool(id,t){$('home').style.display='none';document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$('title').textContent=t;$('back').style.display='block';scrollTo(0,0)}
 function home(){document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$('home').style.display='block';$('title').textContent='برنامه والتر';$('back').style.display='none';scrollTo(0,0)}
-function show(el,txt){el.textContent=txt;el.classList.add('on')}
-function download(src,name){const a=document.createElement('a');a.href=src;a.download=name;a.target='_blank';a.click()}
+function download(src,name){const a=document.createElement('a');a.href=src;a.download=name;a.click()}
 function downloadText(txt,name){download(URL.createObjectURL(new Blob([txt],{type:'text/plain'})),name)}
-let coins=+localStorage.getItem('coins')||30;
-function setCoins(n){coins=n;localStorage.setItem('coins',n);$('coins').textContent='🪙 '+n.toLocaleString('fa-IR')} setCoins(coins);
-
-// ---- free AI routes (per-user browser, no key) ----
-async function aiText(prompt){
- const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai');
- const t=await r.text();
- if(!r.ok||/Free limit reached/i.test(t)) throw new Error('quota');
- return t.trim();
+// پل تلگرام: درخواست با اسم خود کاربر به گروه می‌رود، صف والتر آن را به مغز اصلی می‌رساند
+// و جواب با مدل خودمان به صورت ریپلای همان کاربر در گروه برمی‌گردد. هیچ مدل بیرونی نیست.
+function shareWalter(text){
+ const url='https://t.me/share/url?url='+encodeURIComponent('https://mostafa-rigi.github.io/barname-walter/')+'&text='+encodeURIComponent(text);
+ location.href=url;
 }
-async function expandIdea(idea){
- try{return await aiText('Turn this Persian image idea into one detailed English image prompt sentence. Keep famous character exact design. Only the prompt: '+idea)}
- catch(e){return idea}
-}
-const STYLES={
- natural:{fa:'طبیعی',p:i=>`Vertical 9:16 real phone photo, ${i}, looking naturally, ordinary clothes, imperfect candid framing like a friend took it with a phone, natural skin and light, no studio look, no beauty filter, no artificial shine, correct hands and anatomy, realistic background`},
- mappaFight:{fa:'ماپا جنگی',p:i=>`Vertical 9:16 real MAPPA TV anime episode frame, never a poster. ${i}. Characters look at each other with natural focused living eyes. Rough sketchy hand-drawn lines, loose charcoal shading, flat cel shading with one soft shadow, muted desaturated colors, thick dust and debris, motion blur on fast limbs, simple hand-painted slightly blurred background, no signs, no text, no glowing effects, no shiny digital painting, correct hands and anatomy`},
- mappaCalm:{fa:'ماپا آروم',p:i=>`Vertical 9:16 calm MAPPA anime episode frame like Jujutsu Kaisen quiet scenes. ${i}. Clean thin lines, flat cel shading, simple character designs, muted colors, simple flat painted background, natural focused eyes, correct hands and anatomy, no poster, no shiny digital painting`},
- ghibli:{fa:'جیبلی',p:i=>`Vertical 9:16 Studio Ghibli film frame, hand-painted watercolor, soft colors, gentle lighting. ${i}. Simple round character designs, lush hand-painted nature, dappled sunlight, no digital painting look, no shiny effects, correct hands and anatomy`},
- scribble:{fa:'خط‌خطی دفتر',p:i=>`Vertical 9:16 drawing on a big notebook page, full body chibi ${i}, characters large and filling most of the page but whole bodies visible, colored pencils like a school drawing notebook, rough messy scribble lines, big round black eyes, blush marks, chaotic red and teal scribbles around them, visible paper texture, not close-up, not cropped`},
- edit:{fa:'ادیت عکس',p:i=>i}};
+const STYLES={natural:'طبیعی',mappaFight:'ماپا جنگی',mappaCalm:'ماپا آروم',ghibli:'جیبلی',scribble:'خط‌خطی دفتر',edit:'ادیت عکس'};
 let style='natural';
-$('styles').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="chip${k==style?' sel':''}" data-s="${k}" onclick="pickStyle('${k}')">${v.fa}</button>`).join('');
-function pickStyle(k){style=k;document.querySelectorAll('#styles .chip').forEach(c=>c.classList.toggle('sel',c.dataset.s==k));$('editBox').style.display=k=='edit'?'block':'none'}
-function pollImage(prompt,retry){
- return new Promise((res,rej)=>{
-  const seed=Math.floor(Math.random()*999999);
-  const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt.slice(0,900))+'?width=720&height=1280&nologo=true&seed='+seed;
-  const img=new Image();img.crossOrigin='anonymous';
-  img.onload=()=>res(url);
-  img.onerror=()=>{ // free lane: 1 image / 45s per network, wait and retry once
-   if(!retry)setTimeout(()=>pollImage(prompt,true).then(res,rej),47000);
-   else rej(new Error('img'));
-  };
-  img.src=url;
- });
-}
-let editData='';
-$('editFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{editData=r.result;$('editPrev').src=editData;$('editPrev').classList.add('on')};r.readAsDataURL(f)};
-async function visionAsk(dataUrl,question){
- const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({model:'openai',messages:[{role:'user',content:[{type:'text',text:question},{type:'image_url',image_url:{url:dataUrl}}]}]})});
- const t=await r.text();
- if(!r.ok||/Free limit reached/i.test(t)) throw new Error('quota');
- try{return JSON.parse(t).choices[0].message.content.trim()}catch(e){return t.trim()}
-}
-async function makePhoto(){
+$('styles').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="chip${k==style?' sel':''}" data-s="${k}" onclick="pickStyle('${k}')">${v}</button>`).join('');
+function pickStyle(k){style=k;document.querySelectorAll('#styles .chip').forEach(c=>c.classList.toggle('sel',c.dataset.s==k));$('editNote').style.display=k=='edit'?'block':'none'}
+function sendPhoto(){
  const idea=$('photoIdea').value.trim();if(!idea)return alert('اول ایده رو بنویس');
- $('photoIdea').value='';$('photoErr').classList.remove('on');$('photoSpin').classList.add('on');
- try{
-  let prompt;
-  if(style=='edit'){
-   if(!editData)throw new Error('noimg');
-   const desc=await visionAsk(editData,'Describe this photo in one detailed English sentence: the person, face, hair, clothes, pose and scene. Only the description.');
-   const change=await expandIdea(idea);
-   prompt=`Vertical 9:16 photo, same person and same scene as this: ${desc}. Change only this: ${change}. Keep the same face, pose and scene, natural phone photo, correct hands`;
-  }else{
-   prompt=STYLES[style].p(await expandIdea(idea));
-  }
-  const url=await pollImage(prompt);
-  $('photoOut').src=url;$('photoOut').classList.add('on');$('photoDl').style.display='block';
-  $('photoOut').scrollIntoView({behavior:'smooth',block:'center'});
- }catch(e){
-  show($('photoErr'),e.message=='noimg'?'اول عکس رو انتخاب کن.':'الان شلوغه و سهمیه رایگان این اینترنت پر شده. حدود یک دقیقه صبر کن و دوباره بزن.');
- }finally{$('photoSpin').classList.remove('on')}
+ $('photoIdea').value='';
+ if(style=='edit')return shareWalter('والتر ادیت کن: '+idea+' (عکس رو خودم می‌فرستم)');
+ shareWalter('والتر عکس '+STYLES[style]+' بساز: '+idea);
 }
-// ---- game ----
 const TOPICS=['خانه‌ای از شیرینی','نبرد شوالیه و اژدها','شهری روی ابرها','گربه فضانورد','جنگل جادویی','مسابقه در باران','ربات مهربان','جزیره گنج','قطار روی دریا','باغی در ماه'];
-const day=Math.floor(Date.now()/864e5),topic=TOPICS[day%TOPICS.length];
+const topic=TOPICS[Math.floor(Date.now()/864e5)%TOPICS.length];
 $('topic').textContent='موضوع امروز: '+topic;
-let entries=JSON.parse(localStorage.getItem('entries')||'[]').filter(e=>e.day==day);
-function saveEntries(){localStorage.setItem('entries',JSON.stringify(entries));renderGame()}
-function renderGame(){
- $('entries').innerHTML=entries.map((e,i)=>`<div class="entry"><b>${e.name}</b><p class="note">${e.idea}</p><img src="${e.img}" onclick="openLight(this.src)"><button class="btn btn2" onclick="vote(${i})">❤️ رای (${e.votes.toLocaleString('fa-IR')})</button></div>`).join('');
- const sorted=[...entries].sort((a,b)=>b.votes-a.votes);
- $('board').textContent=sorted.length?sorted.map((e,i)=>(i+1).toLocaleString('fa-IR')+'. '+e.name+' — '+e.votes.toLocaleString('fa-IR')+' رای').join('\n'):'هنوز کسی وارد بازی نشده.';
-}
-function vote(i){entries[i].votes++;saveEntries()}
-async function playGame(){
- const name=$('player').value.trim()||'مهمان',idea=$('gameIdea').value.trim();
- if(!idea)return alert('ایده رو بنویس');
- $('gameIdea').value='';$('gameSpin').classList.add('on');
- try{
-  const url=await pollImage(STYLES.natural.p(await expandIdea(topic+'، '+idea)));
-  entries.unshift({day,name,idea,img:url,votes:0});setCoins(coins+10);saveEntries();
- }catch(e){alert('الان شلوغه، حدود یک دقیقه صبر کن و دوباره بزن.')}
- finally{$('gameSpin').classList.remove('on')}
-}
-renderGame();
-
-// ---- subtitles ----
+function sendGame(){const idea=$('gameIdea').value.trim();if(!idea)return alert('ایده رو بنویس');$('gameIdea').value='';
+ shareWalter('والتر بازی عکس امروز، موضوع «'+topic+'»: '+idea)}
+function sendWrite(){const t=$('writeIn').value.trim();if(!t)return;$('writeIn').value='';
+ const kind=$('writeKind').value;
+ shareWalter(kind=='شعر'?'والتر شعر '+$('mood').value+' بنویس درباره: '+t:'والتر '+kind+' بنویس: '+t)}
+function sendTranslate(){const t=$('trIn').value.trim();if(!t)return;$('trIn').value='';
+ shareWalter('والتر ترجمه کن '+$('lang').value+': '+t)}
+// زیرنویس و تغییر صدا کامل داخل گوشی است و مدل بیرونی ندارد
 let srtText='',cues=[];
 $('vidFile').onchange=e=>{const f=e.target.files[0];if(f)$('vid').src=URL.createObjectURL(f)};
 function ts(s){const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(Math.floor(s%60)).padStart(2,'0'),ms=String(Math.floor(s%1*1000)).padStart(3,'0');return `${h}:${m}:${x},${ms}`}
-function makeSubs(){
- const text=$('subText').value.trim();if(!text)return alert('متن حرف‌ها رو بنویس');
- $('subText').value='';
+function makeSubs(){const text=$('subText').value.trim();if(!text)return alert('متن حرف‌ها رو بنویس');$('subText').value='';
  const parts=text.split(/(?<=[.!؟\n])\s+/).map(s=>s.trim()).filter(Boolean);
  const dur=isFinite($('vid').duration)&&$('vid').duration>0?$('vid').duration:parts.length*3;
- const step=dur/parts.length;
- cues=parts.map((p,i)=>({a:i*step,b:(i+1)*step,t:p}));
- srtText=cues.map((c,i)=>`${i+1}\n${ts(c.a)} --> ${ts(c.b)}\n${c.t}\n`).join('\n');
- $('srtDl').style.display='block';
- show($('subOut'),'زیرنویس آماده‌ست. ویدیو رو پخش کن تا روش ببینی، فایلش هم دانلود می‌شه.');
- if($('vid').src)$('vid').play();
-}
-$('vid').ontimeupdate=()=>{const c=cues.find(c=>$('vid').currentTime>=c.a&&$('vid').currentTime<c.b);$('cue').style.display=c?'block':'none';if(c)$('cue').textContent=c.t};
-// ---- voice ----
-const FX={deep:'بم',thin:'زیر',robot:'ربات',echo:'اکو',bass:'باس',phone:'تلفنی'};let fx='deep';
-$('fx').innerHTML=Object.entries(FX).map(([k,v])=>`<button class="chip${k==fx?' sel':''}" data-f="${k}" onclick="fx='${k}';document.querySelectorAll('#fx .chip').forEach(c=>c.classList.toggle('sel',c.dataset.f==fx))">${v}</button>`).join('');
-let actx,srcNode;
-async function fxGraph(dest){
- const f=$('audFile').files[0];if(!f)throw new Error('nofile');
- actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+ const each=dur/parts.length;cues=parts.map((p,i)=>({a:i*each,b:(i+1)*each,t:p}));
+ srtText=cues.map((c,i)=>(i+1)+'\n'+ts(c.a)+' --> '+ts(c.b)+'\n'+c.t).join('\n\n');
+ $('srtDl').style.display='block';alert('زیرنویس آماده‌ست. ویدیو رو پخش کن.')}
+$('vid').ontimeupdate=()=>{const c=cues.find(c=>$('vid').currentTime>=c.a&&$('vid').currentTime<c.b);$('cue').textContent=c?c.t:''};
+let actx;
+async function fxGraph(dest){const f=$('audFile').files[0];if(!f)throw 0;
+ actx=actx||new(window.AudioContext||window.webkitAudioContext)();
  const buf=await actx.decodeAudioData(await f.arrayBuffer());
- const src=actx.createBufferSource();src.buffer=buf;
- let node=src;
- const filt=(type,freq,gain)=>{const n=actx.createBiquadFilter();n.type=type;n.frequency.value=freq;if(gain)n.gain.value=gain;node.connect(n);node=n};
- if(fx=='deep'){src.playbackRate.value=.78;filt('lowshelf',300,6)}
- if(fx=='thin'){src.playbackRate.value=1.3;filt('highshelf',3000,5)}
- if(fx=='bass'){filt('lowshelf',200,14)}
- if(fx=='phone'){filt('bandpass',1200);filt('highpass',400);filt('lowpass',3000)}
- if(fx=='echo'){const d=actx.createDelay();d.delayTime.value=.28;const g=actx.createGain();g.gain.value=.35;node.connect(d);d.connect(g);g.connect(dest)}
- if(fx=='robot'){const osc=actx.createOscillator();osc.frequency.value=55;const g=actx.createGain();g.gain.value=0;osc.connect(g.gain);const ring=actx.createGain();node.connect(ring);g.connect(ring.gain);osc.start();node=ring}
- node.connect(dest);return src;
-}
-async function playFx(){try{const s=await fxGraph(actx.destination);s.start()}catch(e){show($('voiceOut'),'اول فایل صدا یا ویدیو رو انتخاب کن.')}}
-async function recordFx(){
- try{
-  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-  const dest=actx.createMediaStreamDestination();
-  const s=await fxGraph(dest);const rec=new MediaRecorder(dest.stream),chunks=[];
-  rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));$('audOut').src=url;$('audOut').style.display='block';download(url,'walter-voice.webm')};
-  rec.start();s.start();s.onended=()=>rec.stop();
-  show($('voiceOut'),'دارم ضبط می‌کنم… وقتی تموم شد دانلود می‌شه.');
- }catch(e){show($('voiceOut'),'اول فایل صدا یا ویدیو رو انتخاب کن.')}
-}
-// ---- translate / write / describe ----
-async function doTranslate(){
- const t=$('trIn').value.trim();if(!t)return;$('trIn').value='';$('trSpin').classList.add('on');
- try{show($('trOut'),await aiText(`Translate this text to ${$('lang').value}. Only the translation, simple and natural:\n`+t))}
- catch(e){show($('trOut'),'الان شلوغه و سهمیه رایگان این اینترنت پر شده. کمی صبر کن و دوباره بزن.')}
- finally{$('trSpin').classList.remove('on')}
-}
-function speak(t){if(!t)return;const u=new SpeechSynthesisUtterance(t);u.lang=/[\u0600-\u06FF]/.test(t)?'fa-IR':'en-US';speechSynthesis.speak(u)}
-function dictate(id){
- const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R)return alert('گوشی تو دیکته صدا رو پشتیبانی نمی‌کنه.');
- const r=new R();r.lang='fa-IR';r.onresult=e=>{$(id).value=e.results[0][0].transcript};r.start();
-}
-async function doWrite(){
- const t=$('writeIn').value.trim();if(!t)return;$('writeIn').value='';$('writeSpin').classList.add('on');
- const kind=$('writeKind').value;
- const prompt=kind=='شعر'
-  ?`یک شعر فارسی واقعی با وزن و قافیه و چهار بیت کامل با حال ${$('mood').value} درباره «${t}» بنویس. فقط خود شعر.`
-  :kind=='خلاصه'?`این متن رو ساده و کوتاه خلاصه کن:\n${t}`
-  :kind=='ساده‌کردن متن'?`این متن رو خیلی ساده و خودمونی بازنویسی کن:\n${t}`
-  :`یک ${kind} فارسی ساده و خودمونی و قشنگ درباره «${t}» بنویس. فقط خود متن.`;
- try{show($('writeOut'),await aiText(prompt))}
- catch(e){show($('writeOut'),'الان شلوغه و سهمیه رایگان این اینترنت پر شده. کمی صبر کن و دوباره بزن.')}
- finally{$('writeSpin').classList.remove('on')}
-}
-let descData='';
-$('descFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{descData=r.result;$('descPrev').src=descData;$('descPrev').classList.add('on')};r.readAsDataURL(f)};
-async function doDescribe(){
- if(!descData)return alert('اول عکس رو انتخاب کن');
- $('descSpin').classList.add('on');
- try{show($('descOut'),await visionAsk(descData,'این عکس رو ساده و خودمونی به فارسی توضیح بده. اگه شخص معروفی توشه اسم و کارش رو بگو. اگه مطمئن نیستی صادقانه بگو مطمئن نیستم و حدس نزن.'))}
- catch(e){show($('descOut'),'الان شلوغه و سهمیه رایگان این اینترنت پر شده. کمی صبر کن و دوباره بزن.')}
- finally{$('descSpin').classList.remove('on')}
-}
-// ---- lightbox zoom ----
-let scale=1,tx=0,ty=0,drag=null,pinch=0;
-function applyLight(){$('lightImg').style.transform=`translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) scale(${scale})`}
-function openLight(src){$('lightImg').src=src;scale=1;tx=ty=0;applyLight();$('light').classList.add('on')}
+ const src=actx.createBufferSource();src.buffer=buf;let node=src;const fx=$('fx').value;
+ if(fx=='deep'||fx=='thin'){src.playbackRate.value=fx=='deep'?.72:1.45}
+ if(fx=='bass'||fx=='phone'){const fl=actx.createBiquadFilter();fl.type=fx=='bass'?'lowshelf':'bandpass';fl.frequency.value=fx=='bass'?180:1200;if(fx=='bass')fl.gain.value=14;node.connect(fl);node=fl}
+ if(fx=='echo'){const d=actx.createDelay();d.delayTime.value=.28;const g=actx.createGain();g.gain.value=.4;node.connect(d);d.connect(g);g.connect(dest)}
+ if(fx=='robot'){const o=actx.createOscillator();o.frequency.value=55;const g=actx.createGain();g.gain.value=.5;o.connect(g);const ring=actx.createGain();g.connect(ring.gain);node.connect(ring);node=ring;o.start()}
+ node.connect(dest);return src}
+async function playFx(){try{const s=await fxGraph(actx.destination);s.start()}catch(e){$('voiceOut').textContent='اول فایل صدا یا ویدیو رو انتخاب کن.'}}
+async function recordFx(){try{const dest=actx?actx.createMediaStreamDestination():null;
+ if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)()}
+ const md=actx.createMediaStreamDestination();const s=await fxGraph(md);
+ const rec=new MediaRecorder(md.stream),chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));$('audOut').src=url;$('audOut').style.display='block';download(url,'walter-voice.webm')};
+ rec.start();s.start();s.onended=()=>rec.stop();$('voiceOut').textContent='دارم ضبط می‌کنم… وقتی تموم شد دانلود می‌شه.';
+ }catch(e){$('voiceOut').textContent='اول فایل صدا یا ویدیو رو انتخاب کن.'}}
+function openLight(src){$('lightImg').src=src;$('light').classList.add('on')}
 function closeLight(){$('light').classList.remove('on')}
-function zoomBy(f){scale=Math.min(5,Math.max(1,scale*f));applyLight()}
-$('light').addEventListener('touchstart',e=>{
- if(e.touches.length==2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
- else drag={x:e.touches[0].clientX-tx,y:e.touches[0].clientY-ty};
-},{passive:true});
-$('light').addEventListener('touchmove',e=>{
- if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoomBy(d/pinch);pinch=d}
- else if(drag&&scale>1){tx=e.touches[0].clientX-drag.x;ty=e.touches[0].clientY-drag.y;applyLight()}
-},{passive:true});
-$('lightImg').addEventListener('dblclick',()=>zoomBy(scale>1?.4:2));
-</script>
-</body>
-</html>
+document.querySelectorAll('.card img,.hero img').forEach(i=>i.onclick=e=>{e.stopPropagation();openLight(i.src)});
+</script></body></html>
