@@ -183,12 +183,16 @@ const STYLES={
 let style='natural';
 $('styles').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button class="chip${k==style?' sel':''}" data-s="${k}" onclick="pickStyle('${k}')">${v.fa}</button>`).join('');
 function pickStyle(k){style=k;document.querySelectorAll('#styles .chip').forEach(c=>c.classList.toggle('sel',c.dataset.s==k));$('editBox').style.display=k=='edit'?'block':'none'}
-function pollImage(prompt){
+function pollImage(prompt,retry){
  return new Promise((res,rej)=>{
   const seed=Math.floor(Math.random()*999999);
   const url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt.slice(0,900))+'?width=720&height=1280&nologo=true&seed='+seed;
   const img=new Image();img.crossOrigin='anonymous';
-  img.onload=()=>res(url);img.onerror=()=>rej(new Error('img'));
+  img.onload=()=>res(url);
+  img.onerror=()=>{ // free lane: 1 image / 45s per network, wait and retry once
+   if(!retry)setTimeout(()=>pollImage(prompt,true).then(res,rej),47000);
+   else rej(new Error('img'));
+  };
   img.src=url;
  });
 }
