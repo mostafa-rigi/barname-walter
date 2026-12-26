@@ -113,7 +113,7 @@ video,audio{width:100%;margin:9px 0;border-radius:18px;background:#000}
 <button id="back" onclick="home()">برگرد</button></header>
 <main>
 <div id="home">
- <div class="hero"><div class="ph"><img src="assets/mappa.jpg" alt=""></div><div class="shade"></div><div class="in">
+ <div class="hero"><div class="ph"><img src="assets/banner.jpg" alt=""></div><div class="shade"></div><div class="in">
  <h2>سلام! من والترم.</h2>
  <p>عکس، ویدیو، صدا، ترجمه و متن؛ همه‌ش این‌جاست. خودم با مدل خودمون می‌سازم و تو گروه جواب می‌دم.</p>
  <div class="pills"><span class="pill topic" id="heroTopic"></span><span class="pill free">رایگان، بدون ثبت‌نام</span></div>
@@ -186,11 +186,11 @@ for(let i=0;i<26;i++){const s=document.createElement('div');s.className='star';
  s.style.animationDelay=(Math.random()*3.4)+'s';document.body.appendChild(s)}
 const TOOLS=[
 ['photo','ساخت و ادیت عکس','ماپا، جیبلی، خط‌خطی، طبیعی و ادیت','assets/natural.jpg','📷','محبوب',''],
-['subs','زیرنویس ویدیو','افزودن زیرنویس فارسی به ویدیوها','assets/game.jpg','🎬','','<span class="subbar">زندگی زیباست <em>وقتی به آن لبخند می‌زنی</em></span>'],
-['voice','تغییر صدا','صدای خود را متفاوت کنید','assets/mappa.jpg','🎙️','','<span class="wave">'+Array.from({length:26},(_,i)=>`<i style="height:${26+Math.round(58*Math.abs(Math.sin(i*.85)))}%;animation-delay:${(i%9)*.11}s"></i>`).join('')+'</span>'],
+['subs','زیرنویس ویدیو','افزودن زیرنویس فارسی به ویدیوها','assets/subs.jpg','🎬','','<span class="subbar">زندگی زیباست <em>وقتی به آن لبخند می‌زنی</em></span>'],
+['voice','تغییر صدا','صدای خود را متفاوت کنید','assets/voice.jpg','🎙️','','<span class="wave">'+Array.from({length:26},(_,i)=>`<i style="height:${26+Math.round(58*Math.abs(Math.sin(i*.85)))}%;animation-delay:${(i%9)*.11}s"></i>`).join('')+'</span>'],
 ['translate','ترجمه','ترجمه فوری متن','assets/ghibli.jpg','🌐','','<span class="bubbles"><span>سلام، چطور می‌تونم کمکت کنم؟</span><span class="en">Hello, how can I help you?</span></span>'],
 ['write','متن و شعر','شعر واقعی، کپشن، داستان و پیام','assets/scribble.jpg','✍️','',''],
-['describe','توضیح عکس','این عکس چیه و این شخص کیه؟','assets/scribble.jpg','🔎','',''],
+['describe','توضیح عکس','این عکس چیه و این شخص کیه؟','assets/mappa.jpg','🔎','',''],
 ['game','بازی عکس روزانه','موضوع امروز و رای گروه','assets/game.jpg','🎮','روزانه','<span class="progress"><i></i></span>']];
 $('cards').innerHTML=TOOLS.map((t,i)=>`<button class="card" style="animation-delay:${.16+i*.09}s" onclick="openTool('${t[0]}','${t[1]}')">
 <span class="ph" style="display:block"><img src="${t[3]}" alt="" onload="this.classList.add('ld')">
